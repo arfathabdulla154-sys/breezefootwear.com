@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="/css/brand.css">
   <style>
     /* Full-screen bloom-style colour-shifting bouquet scroll showcase */
-    body.bouquet-body { background: #591D2C; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: none; }
-    .bq-bg { position: fixed; inset: 0; z-index: 0; background-color: #591D2C; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+    body.bouquet-body { background: #3C0714; transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1); animation: none; }
+    .bq-bg { position: fixed; inset: 0; z-index: 0; background-color: #3C0714; transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+    .bq-vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 68% 68% at 64% 50%, rgba(255,255,255,0.08) 0%, transparent 55%, rgba(0,0,0,0.42) 100%); }
     .bq-canvas { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
     .bq-stage { position: relative; z-index: 3; }
     .bq-scene {
@@ -38,15 +39,19 @@
       background: transparent; border: none; box-shadow: none;
       transform-origin: center center; will-change: transform;
     }
-    .bq-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .bq-card img.cover { object-fit: cover; -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000 44%, transparent 94%); mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000 44%, transparent 94%); }
-    /* Seamless background-free cutout blending on light studio backdrops */
+    .bq-card img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 26px; filter: contrast(1.08) saturate(1.18) drop-shadow(0 30px 54px rgba(0, 0, 0, 0.52)); -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 52%, #000 50%, transparent 96%); mask-image: radial-gradient(ellipse 74% 78% at 50% 52%, #000 50%, transparent 96%); }
+    .bq-card img.cover { object-fit: cover; }
+    /* Sharp elevated studio cutout framed cleanly against deep dark luxury backdrops */
     .bq-card img.cutout {
-      mix-blend-mode: multiply;
+      mix-blend-mode: normal;
+      object-fit: contain;
+      background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.96) 0%, rgba(245,240,214,0.9) 62%, rgba(197,175,141,0.5) 100%);
+      padding: 10px;
+      border-radius: 26px;
+      border: 1px solid rgba(252, 250, 195, 0.32);
       -webkit-mask-image: none;
       mask-image: none;
-      filter: drop-shadow(0 28px 34px rgba(36, 29, 20, 0.16));
-      border-radius: 0;
+      filter: contrast(1.08) saturate(1.22) drop-shadow(0 32px 60px rgba(0, 0, 0, 0.6));
     }
     .bq-ring {
       position: absolute; width: 122%; height: 34%; left: -11%; top: 44%;
@@ -89,6 +94,7 @@
 </head>
 <body class="bouquet-body">
   <div class="bq-bg" id="bq-bg" aria-hidden="true"></div>
+  <div class="bq-vignette" aria-hidden="true"></div>
   <canvas class="bq-canvas" id="petal-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
@@ -121,8 +127,8 @@
   <div class="bq-count" id="bq-count">01 / 06</div>
 
   <main class="bq-stage">
-    <!-- 01: Deep Crimson / Burgundy — Red Roses -->
-    <section class="bq-scene" data-bg="#591D2C" data-petal="#D92646">
+    <!-- 01: Deep Velvet Crimson — Red Roses -->
+    <section class="bq-scene" data-bg="#3C0714" data-petal="#FF2A4B">
       <div class="bq-copy">
         <span class="bq-num">01 / 06 · Eternal Crimson</span>
         <h1>Love in Full <em>Bloom.</em></h1>
@@ -140,8 +146,8 @@
       </div>
     </section>
 
-    <!-- 02: Soft Blush Rose -->
-    <section id="bq-2" class="bq-scene is-light" data-bg="#F3DDE2" data-petal="#E79EB0">
+    <!-- 02: Deep Blush Rose Velvet -->
+    <section id="bq-2" class="bq-scene" data-bg="#4A1426" data-petal="#FF6B8B">
       <div class="bq-copy">
         <span class="bq-num">02 / 06 · Soft Blush</span>
         <h2>Softness in Every <em>Petal.</em></h2>
@@ -159,8 +165,8 @@
       </div>
     </section>
 
-    <!-- 03: Golden Glow / Sunflower Yellow -->
-    <section id="bq-3" class="bq-scene is-light" data-bg="#FCFAC3" data-petal="#D9A825">
+    <!-- 03: Burnished Dark Amber Gold -->
+    <section id="bq-3" class="bq-scene" data-bg="#2C2008" data-petal="#F2B705">
       <div class="bq-copy">
         <span class="bq-num">03 / 06 · Golden Glow</span>
         <h2>Send a Little <em>Sunshine.</em></h2>
@@ -178,8 +184,8 @@
       </div>
     </section>
 
-    <!-- 04: Royal Violet / Deep Plum -->
-    <section id="bq-4" class="bq-scene" data-bg="#3E2A6E" data-petal="#9E86D8">
+    <!-- 04: Midnight Royal Violet -->
+    <section id="bq-4" class="bq-scene" data-bg="#1F1240" data-petal="#A78BFA">
       <div class="bq-copy">
         <span class="bq-num">04 / 06 · Quiet Violet</span>
         <h2>Beauty in <em>Stillness.</em></h2>
@@ -197,8 +203,8 @@
       </div>
     </section>
 
-    <!-- 05: Warm Ivory — White Roses & Eucalyptus -->
-    <section id="bq-5" class="bq-scene is-light" data-bg="#F5F0D6" data-petal="#C5AF8D">
+    <!-- 05: Deep Obsidian Ivory — White Lilies -->
+    <section id="bq-5" class="bq-scene" data-bg="#1E1B16" data-petal="#F5F0D6">
       <div class="bq-copy">
         <span class="bq-num">05 / 06 · Pure Ivory</span>
         <h2>Every Detail <em>Matters.</em></h2>
@@ -216,8 +222,8 @@
       </div>
     </section>
 
-    <!-- 06: Champagne Cream — Signature Breeze Duo Wrap -->
-    <section id="bq-6" class="bq-scene is-light" data-bg="#E9E3D1" data-petal="#B81D3A">
+    <!-- 06: Noir Champagne — Signature Breeze Duo Wrap -->
+    <section id="bq-6" class="bq-scene" data-bg="#18130E" data-petal="#E63956">
       <div class="bq-copy">
         <span class="bq-num">06 / 06 · Signature Duo</span>
         <h2>Wrapped With <em>Heart.</em></h2>
