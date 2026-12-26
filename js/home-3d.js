@@ -585,7 +585,6 @@ let ready = 0;
 function onAsset() {
   ready++;
   setProgress(60 + ready * 20);
-  if (ready >= 2) setTimeout(() => loader && loader.classList.add('done'), 420);
 }
 texLoader.load('assets/logo-craft-house.jpg', (tex) => {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
@@ -603,7 +602,8 @@ texLoader.load('assets/logo-footwear-fancy.jpg', (tex) => {
   }
   shoeLogoMat.map = tex; shoeLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
-setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 2200);
+// Guarantee smooth completion of the 3.4s cinematic intro before revealing homepage (Skip works instantly!)
+setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 3550);
 
 // ---------- Camera Choreography ----------
 const scrollShots = [

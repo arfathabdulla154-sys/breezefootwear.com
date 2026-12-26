@@ -49,12 +49,28 @@
   </script>
 </head>
 <body>
-  <!-- Luxury Golden Opening Loader (Warm Ivory + Illuminated Circular Halo + 3D Floating Logo) -->
+  <!-- Cinematic Zero-Lag Launch Intro (Golden Star -> 3D B -> BREEZE -> Welcome to BREEZE) -->
   <div id="breeze-loader" aria-live="polite">
-    <div class="loader-halo" aria-hidden="true"></div>
-    <div class="loader-core">
-      <img src="/assets/logo-craft-house.jpg" alt="Official BREEZE logo" class="loader-logo-3d">
-      <div class="loader-brand">BREEZE</div>
+    <div class="intro-wave" aria-hidden="true"></div>
+    <div class="intro-star" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="128" height="128">
+        <defs>
+          <linearGradient id="gStar" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FCFAC3"/>
+            <stop offset="55%" stop-color="#F5F0D6"/>
+            <stop offset="100%" stop-color="#C5AF8D"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 6 L74 44 L114 44 L81 68 L93 108 L60 83 L27 108 L39 68 L6 44 L46 44 Z" fill="url(#gStar)"/>
+      </svg>
+    </div>
+    <div class="intro-mono" aria-hidden="true">B</div>
+    <div class="intro-wordmark" aria-hidden="true">
+      <strong>BREEZE</strong>
+      <span class="intro-dot"></span>
+    </div>
+    <div class="intro-welcome">
+      <div class="intro-welcome-line"><span class="intro-dot"></span><span>Welcome to BREEZE</span></div>
       <div class="loader-track"><span id="loader-bar"></span></div>
       <div id="loader-pct">0%</div>
     </div>
