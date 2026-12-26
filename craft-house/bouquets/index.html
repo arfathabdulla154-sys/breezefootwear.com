@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bouquets — BREEZE Craft House | Floral Collections in Kasaragod</title>
+  <meta name="description" content="Scroll through BREEZE Craft House bouquet colour collections in Melparamba, Kalanad, Kasaragod, Kerala — crimson roses, blush blooms, ivory lilies, golden arrangements, and custom wraps.">
+  <meta name="keywords" content="Bouquets in Kasaragod, Flower shop Melparamba, BREEZE Craft House bouquets, Decorative flowers Kasaragod, Gift bouquets Kerala">
+  <link rel="canonical" href="https://breezefootwear.com/craft-house/bouquets/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+  <style>
+    /* Full-screen bloom-style colour-shifting bouquet scroll showcase */
+    body.bouquet-body { background: #591D2C; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: none; }
+    .bq-bg { position: fixed; inset: 0; z-index: 0; background-color: #591D2C; transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+    .bq-canvas { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+    .bq-stage { position: relative; z-index: 3; }
+    .bq-scene {
+      min-height: 100vh; min-height: 100svh;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: center; gap: clamp(24px, 5vw, 72px);
+      padding: calc(var(--nav-h) + 56px) 6vw 64px;
+    }
+    .bq-copy { max-width: 34rem; color: #F7F7F7; }
+    .bq-scene.is-light .bq-copy { color: #241D13; }
+    .bq-num { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 12px; opacity: 0.9; }
+    .bq-copy h1, .bq-copy h2 {
+      font-family: var(--font-heading); font-weight: 600;
+      font-size: clamp(2.6rem, 5.8vw, 4.9rem); line-height: 0.96; margin-bottom: 14px; color: inherit;
+    }
+    .bq-copy p { font-size: 0.96rem; line-height: 1.65; margin-bottom: 22px; opacity: 0.92; }
+    .bq-media { display: grid; place-items: center; position: relative; }
+    .bq-card {
+      position: relative; width: min(440px, 80vw); aspect-ratio: 4 / 5;
+      border-radius: 26px; overflow: hidden;
+      background: #F5F0D6; border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.28);
+      transform-origin: center center; will-change: transform;
+    }
+    .bq-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bq-ring {
+      position: absolute; width: 122%; height: 34%; left: -11%; top: 44%;
+      border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.65);
+      transform: rotate(-12deg); pointer-events: none;
+    }
+    .bq-scene.is-light .bq-ring { border-color: rgba(101, 0, 47, 0.3); }
+    .bq-rail {
+      position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 40;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .bq-dot {
+      width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.7);
+      background: transparent; cursor: pointer; transition: transform 0.2s, background 0.2s;
+    }
+    .bq-dot.active { background: #FFFFFF; transform: scale(1.38); }
+    .bq-btn {
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+      font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 12px 24px; border-radius: 999px; cursor: pointer; border: 1px solid currentColor;
+      background: transparent; color: inherit; transition: transform 0.2s, opacity 0.2s;
+    }
+    .bq-btn.solid { background: #F7F7F7; color: #241D13; border-color: #F7F7F7; }
+    .bq-scene.is-light .bq-btn.solid { background: #241D13; color: #F7F7F7; border-color: #241D13; }
+    .bq-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .bq-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .bq-count { position: fixed; left: 5vw; bottom: 24px; z-index: 40; font-size: 0.72rem; letter-spacing: 0.2em; color: #F7F7F7; background: rgba(36, 29, 20, 0.62); padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(8px); }
+    .bq-divbar { position: relative; z-index: 45; margin-top: var(--nav-h); }
+    .bq-placeholder { display: grid; place-items: center; text-align: center; height: 100%; padding: 28px; background: #F5F0D6; color: #241D13; }
+    .bq-placeholder strong { font-family: var(--font-heading); font-size: 1.8rem; display: block; margin-bottom: 8px; }
+    .bq-placeholder span { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6B5A40; }
+    @media (max-width: 860px) {
+      .bq-scene { grid-template-columns: 1fr; text-align: center; padding-top: 32px; gap: 26px; }
+      .bq-media { order: 1; }
+      .bq-copy { order: 2; margin-inline: auto; }
+      .bq-actions { justify-content: center; }
+      .bq-card { width: min(300px, 76vw); }
+    }
+  </style>
+</head>
+<body class="bouquet-body">
+  <div class="bq-bg" id="bq-bg" aria-hidden="true"></div>
+  <canvas class="bq-canvas" id="petal-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="/"><img src="/assets/logo-craft-house.jpg" alt="BREEZE logo" class="brand-logo-mini"><div><span class="brand-wordmark">BREEZE</span><span class="brand-sub">Craft House · Bouquets</span></div></a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a><a href="/craft-house/" aria-current="page">Craft House</a><a href="/footwear/">Footwear</a><a href="/about/">About Us</a><a href="/contact/">Contact Us</a>
+    </nav>
+  </header>
+
+  <div class="division-bar bq-divbar">
+    <span class="division-label">BREEZE Craft House · Bouquets</span>
+    <div class="division-links">
+      <a href="/craft-house/">Home</a>
+      <a href="/craft-house/products/">Products</a>
+      <a href="/craft-house/bouquets/" aria-current="page">Bouquets</a>
+      <a href="/craft-house/about/">About Us</a>
+      <a href="/craft-house/contact/">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="bq-rail" aria-label="Bouquet colours">
+    <button type="button" class="bq-dot active" data-bq="0" aria-label="Crimson Red Roses"></button>
+    <button type="button" class="bq-dot" data-bq="1" aria-label="Blush Soft Rose"></button>
+    <button type="button" class="bq-dot" data-bq="2" aria-label="Golden Cream"></button>
+    <button type="button" class="bq-dot" data-bq="3" aria-label="Royal Lavender / Deep Plum"></button>
+    <button type="button" class="bq-dot" data-bq="4" aria-label="Warm Ivory Lilies & Roses"></button>
+    <button type="button" class="bq-dot" data-bq="5" aria-label="Signature Duo Wrap"></button>
+  </div>
+  <div class="bq-count" id="bq-count">01 / 06</div>
+
+  <main class="bq-stage">
+    <!-- 01: Deep Crimson / Burgundy — Red Roses -->
+    <section class="bq-scene" data-bg="#591D2C" data-petal="#D92646">
+      <div class="bq-copy">
+        <span class="bq-num">01 / 06 · Eternal Crimson</span>
+        <h1>Love in Full <em>Bloom.</em></h1>
+        <p>Rich velvety crimson red roses arranged with glossy dark green foliage—crafted at BREEZE Craft House, Melparamba, Kasaragod.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-btn solid" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to enquire about the Red Rose Bouquet.">WhatsApp Enquiry</button>
+          <a class="bq-btn" href="#bq-2">Next Colour ↓</a>
+        </div>
+      </div>
+      <div class="bq-media">
+        <div class="bq-card">
+          <img src="/assets/bloom-red.jpg" alt="Crimson red roses wrapped in warm ivory paper with crimson satin bow at BREEZE Craft House">
+          <div class="bq-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Soft Blush Rose -->
+    <section id="bq-2" class="bq-scene is-light" data-bg="#F3DDE2" data-petal="#E79EB0">
+      <div class="bq-copy">
+        <span class="bq-num">02 / 06 · Soft Blush</span>
+        <h2>Softness in Every <em>Petal.</em></h2>
+        <p>Delicate blush and pastel rose arrangements wrapped gracefully with satin ribbon. Contact us to check current colours &amp; availability.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-btn solid" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to enquire about a Soft Blush Pink Bouquet.">WhatsApp Enquiry</button>
+          <a class="bq-btn" href="#bq-3">Next Colour ↓</a>
+        </div>
+      </div>
+      <div class="bq-media">
+        <div class="bq-card">
+          <img id="img-pink" src="/assets/ref-girl-bouquet.jpg" alt="Soft blush bouquet wrapping reference at BREEZE Craft House">
+          <div class="bq-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Golden Glow / Sunflower Yellow -->
+    <section id="bq-3" class="bq-scene is-light" data-bg="#FCFAC3" data-petal="#D9A825">
+      <div class="bq-copy">
+        <span class="bq-num">03 / 06 · Golden Glow</span>
+        <h2>Send a Little <em>Sunshine.</em></h2>
+        <p>Warm golden butter-cream wrapping paired with cheerful yellow &amp; ivory blooms for birthdays, celebrations, and surprises in Kasaragod.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-btn solid" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to enquire about a Golden Yellow / Sunflower Bouquet.">WhatsApp Enquiry</button>
+          <a class="bq-btn" href="#bq-4">Next Colour ↓</a>
+        </div>
+      </div>
+      <div class="bq-media">
+        <div class="bq-card">
+          <img id="img-gold" src="/assets/craft-girl-1.jpg" alt="Warm golden boutique bouquet wrapped in kraft paper at BREEZE Craft House">
+          <div class="bq-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Royal Violet / Deep Plum -->
+    <section id="bq-4" class="bq-scene" data-bg="#3E2A6E" data-petal="#9E86D8">
+      <div class="bq-copy">
+        <span class="bq-num">04 / 06 · Quiet Violet</span>
+        <h2>Beauty in <em>Stillness.</em></h2>
+        <p>Deep royal plum and lilac-toned ribbon wraps crafted for calm, unforgettable gifting at Anar Complex, Near Bazar, Melparamba.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-btn solid" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to enquire about a Violet / Lavender Theme Bouquet.">WhatsApp Enquiry</button>
+          <a class="bq-btn" href="#bq-5">Next Colour ↓</a>
+        </div>
+      </div>
+      <div class="bq-media">
+        <div class="bq-card">
+          <div class="bq-placeholder">
+            <div>
+              <span>Custom Colour Slot · 04</span>
+              <strong>[Add Violet Bouquet Photo]</strong>
+              <p style="font-size:0.84rem;color:#4B3E2A">Replace with your lavender / violet wrap photo anytime.</p>
+            </div>
+          </div>
+          <div class="bq-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Warm Ivory — White Roses & Eucalyptus -->
+    <section id="bq-5" class="bq-scene is-light" data-bg="#F5F0D6" data-petal="#C5AF8D">
+      <div class="bq-copy">
+        <span class="bq-num">05 / 06 · Pure Ivory</span>
+        <h2>Every Detail <em>Matters.</em></h2>
+        <p>Creamy ivory roses and lisianthus framed by dusty-green eucalyptus stems and tied cleanly with a champagne satin ribbon bow.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-btn solid" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to enquire about the Ivory & Eucalyptus Bouquet.">WhatsApp Enquiry</button>
+          <a class="bq-btn" href="#bq-6">Next Colour ↓</a>
+        </div>
+      </div>
+      <div class="bq-media">
+        <div class="bq-card">
+          <img src="/assets/ref-ivory-roses.jpg" alt="Ivory white roses with eucalyptus stems and champagne satin ribbon bow">
+          <div class="bq-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: Champagne Cream — Signature Breeze Duo Wrap -->
+    <section id="bq-6" class="bq-scene is-light" data-bg="#E9E3D1" data-petal="#B81D3A">
+      <div class="bq-copy">
+        <span class="bq-num">06 / 06 · Signature Duo</span>
+        <h2>Wrapped With <em>Heart.</em></h2>
+        <p>Our iconic crimson red &amp; ivory white kraft-wrapped bouquet—ready to enquire by phone, WhatsApp, or in person at BREEZE Craft House.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-btn solid" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to enquire about the Signature Red & Ivory Bouquet.">WhatsApp Enquiry</button>
+          <a class="bq-btn" href="/craft-house/products/">All Products</a>
+        </div>
+      </div>
+      <div class="bq-media">
+        <div class="bq-card">
+          <img src="/assets/craft-girl-2.jpg" alt="Woman handing kraft-wrapped bouquet of crimson red and ivory white roses at BREEZE Craft House">
+          <div class="bq-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="position:relative;z-index:10">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>BREEZE Craft House</h3><p>Anar Complex, Near Bazar, P.O. Kalanad, Melparamba, Kasaragod 671317, Kerala.</p></div>
+        <div><h3>Direct Contact</h3><p><a href="tel:+916282618280">+91 62826 18280</a><br><a href="tel:+917034360086">+91 70343 60086</a><br><a href="https://www.instagram.com/crafthousein.ksd/" target="_blank" rel="noopener noreferrer">@crafthousein.ksd</a></p></div>
+        <div><h3>Explore BREEZE</h3><p><a href="/">Main Building Home</a><br><a href="/craft-house/">Craft House Home</a><br><a href="/footwear/">BREEZE Footwear Fancy</a></p></div>
+      </div>
+      <div class="footer-bottom"><span>© BREEZE Craft House · breezefootwear.com</span><span><a href="/craft-house/products/">Products</a> · <a href="/craft-house/about/">About</a> · <a href="/craft-house/contact/">Contact</a></span></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    const bg = document.getElementById('bq-bg');
+    const scenes = [...document.querySelectorAll('.bq-scene')];
+    const dots = [...document.querySelectorAll('.bq-dot')];
+    const counter = document.getElementById('bq-count');
+    let petalColor = '#E63956';
+    let gust = 0;
+
+    function setActive(i) {
+      const s = scenes[i];
+      if (!s) return;
+      const col = s.dataset.bg || '#7A0C2A';
+      bg.style.backgroundColor = col;
+      document.body.style.backgroundColor = col;
+      petalColor = s.dataset.petal || '#E63956';
+      gust = 1;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+      counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(scenes.length).padStart(2, '0');
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(scenes.indexOf(e.target)); });
+    }, { threshold: 0.48 });
+    scenes.forEach((s) => io.observe(s));
+    dots.forEach((d) => d.addEventListener('click', () => scenes[Number(d.dataset.bq)].scrollIntoView({ behavior: 'smooth' })));
+
+    // Gentle GSAP dolly parallax on every bouquet card
+    if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      document.querySelectorAll('.bq-card').forEach((card) => {
+        window.gsap.fromTo(card, { scale: 0.9, y: 34, rotate: -2 }, {
+          scale: 1.05, y: -28, rotate: 1.5, ease: 'none',
+          scrollTrigger: { trigger: card.closest('.bq-scene'), start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+        });
+      });
+    }
+
+    // Floating colour-matched drifting petals across the full viewport (like bloom. video!)
+    const cvs = document.getElementById('petal-canvas');
+    const ctx = cvs.getContext('2d');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pts = Array.from({ length: 28 }, (_, i) => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: 6 + (i % 5) * 3.5, speed: 0.45 + (i % 4) * 0.25,
+      phase: i * 0.7, rot: Math.random() * 6.28, blur: i % 3 === 0 ? 4 : 0
+    }));
+    function rs() { cvs.width = innerWidth; cvs.height = innerHeight; }
+    addEventListener('resize', rs); rs();
+    function tick(t) {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      gust = Math.max(0, gust - 0.015);
+      if (!reduced) {
+        pts.forEach((p) => {
+          p.y += p.speed + gust * 1.4;
+          p.x += Math.sin(t * 0.001 + p.phase) * 0.7 + gust * 4.5;
+          p.rot += 0.012;
+          if (p.y > cvs.height + 30) { p.y = -20; p.x = Math.random() * cvs.width; }
+          if (p.x > cvs.width + 30) p.x = -20;
+          ctx.save();
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.globalAlpha = p.blur ? 0.45 : 0.78;
+          ctx.fillStyle = petalColor;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+  <script src="/js/brand.js"></script>
+</body>
+</html>
