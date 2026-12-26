@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BREEZE — Craft House &amp; Footwear Fancy | Kasaragod, Kerala (breezefootwear.com)</title>
+  <meta name="description" content="Official website for BREEZE Craft House and BREEZE Footwear Fancy in Melparamba, Kalanad, Kasaragod, Kerala. Explore our interactive 3D building, stationery, gifts, craft supplies, and men's and women's footwear.">
+  <meta name="keywords" content="BREEZE Craft House, BREEZE Footwear Fancy, Craft shop in Kasaragod, Stationery shop in Kasaragod, Gift shop in Kasaragod, Footwear shop in Kasaragod, Melparamba, Kalanad">
+  <link rel="canonical" href="https://breezefootwear.com/">
+  <meta property="og:title" content="BREEZE — Craft House &amp; Footwear Fancy, Kasaragod">
+  <meta property="og:description" content="One connected brand experience with two independent retail divisions under one roof in Melparamba, Kasaragod.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://breezefootwear.com/">
+  <meta property="og:image" content="https://breezefootwear.com/assets/logo-craft-house.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+  <!-- Google Search Console & Google Analytics: paste your verification meta tag & GA4 snippet here -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Store",
+        "name": "BREEZE CRAFT HOUSE",
+        "url": "https://breezefootwear.com/craft-house/",
+        "telephone": ["+91 62826 18280", "+91 70343 60086"],
+        "sameAs": ["https://www.instagram.com/crafthousein.ksd/"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Anar Complex, Near Bazar, P.O. Kalanad, Melparamba",
+          "addressLocality": "Kasaragod",
+          "addressRegion": "Kerala",
+          "postalCode": "671317",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "ShoeStore",
+        "name": "BREEZE FOOTWEAR FANCY",
+        "url": "https://breezefootwear.com/footwear/",
+        "telephone": "+91 80867 90086",
+        "email": "breezefootwearfancy@gmail.com",
+        "sameAs": ["https://www.instagram.com/breeze.vlogss/"]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Luxury Golden Opening Loader (Warm Ivory + Illuminated Circular Halo + 3D Floating Logo) -->
+  <div id="breeze-loader" aria-live="polite">
+    <div class="loader-halo" aria-hidden="true"></div>
+    <div class="loader-core">
+      <img src="/assets/logo-craft-house.jpg" alt="Official BREEZE logo" class="loader-logo-3d">
+      <div class="loader-brand">BREEZE</div>
+      <div class="loader-track"><span id="loader-bar"></span></div>
+      <div id="loader-pct">0%</div>
+    </div>
+    <button type="button" id="loader-skip" class="loader-skip">Skip</button>
+  </div>
+
+  <!-- Consistent Official Main Navigation -->
+  <header class="site-header">
+    <a class="brand-link" href="/">
+      <img src="/assets/logo-craft-house.jpg" alt="BREEZE brand emblem" class="brand-logo-mini">
+      <div>
+        <span class="brand-wordmark">BREEZE</span>
+        <span class="brand-sub">breezefootwear.com · Kasaragod</span>
+      </div>
+    </a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/craft-house/">Craft House</a>
+      <a href="/footwear/">Footwear</a>
+      <a href="/about/">About Us</a>
+      <a href="/contact/">Contact Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INTEGRATED CINEMATIC 3D BUILDING EXPERIENCE (MAIN HOMEPAGE ONLY — NO SEPARATE 3D VIEW PAGES) -->
+    <section class="hero-3d" aria-label="Interactive 3D architectural presentation of the BREEZE commercial building">
+      <canvas id="scene" aria-label="BREEZE Craft House and BREEZE Footwear Fancy 3D building"></canvas>
+      <div class="hero-frame-glow" aria-hidden="true"></div>
+
+      <div class="hero-overlay">
+        <div class="hero-overlay-card">
+          <span class="eyebrow">Melparamba · Kalanad · Kasaragod, Kerala</span>
+          <h1>Step Into <em>Breeze</em></h1>
+          <p>One luxury retail destination with two independent worlds side by side—<strong>BREEZE Craft House</strong> and <strong>BREEZE Footwear Fancy</strong>.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-gold" href="/craft-house/">Explore Craft House</a>
+            <a class="btn btn-outline" href="/footwear/">Explore Footwear</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#divisions" class="scroll-emblem" aria-label="Scroll to explore both businesses">
+        <span>Scroll<br>to<br>Explore</span>
+      </a>
+
+      <!-- Integrated 3D switcher stays directly inside the homepage -->
+      <div class="home-3d-controls" role="group" aria-label="3D Building Controls">
+        <button type="button" class="h3d-btn active" data-home-view="overview">Building</button>
+        <button type="button" class="h3d-btn" data-home-view="craft">Craft House</button>
+        <button type="button" class="h3d-btn" data-home-view="footwear">Footwear</button>
+      </div>
+    </section>
+
+    <!-- FANNED ARC OF TILTED LUXURY SHOWCASE CARDS (inspired by your reference video!) -->
+    <section class="fan-section" aria-label="Featured BREEZE categories">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Curated Under One Roof</span>
+          <h2>Crafted &amp; <em>Styled</em> for Kasaragod</h2>
+          <p>Switch seamlessly between stationery, florals, gifting, and men's and women's footwear.</p>
+        </div>
+      </div>
+      <div class="fan-row">
+        <a class="fan-card" href="/craft-house/products/">
+          <span>Craft House</span>
+          <div><h3>Stationery <em>Essentials</em></h3><p>Daily writing, journals, and school supplies in Melparamba.</p></div>
+        </a>
+        <a class="fan-card" href="/craft-house/products/">
+          <span>Craft House</span>
+          <div><h3>Decorative <em>Flowers</em></h3><p>Crimson roses, ivory blooms, and florist gift wraps.</p></div>
+        </a>
+        <a class="fan-card" href="/craft-house/">
+          <span>BREEZE</span>
+          <div><h3>Gift <em>Hampers</em></h3><p>Thoughtful gifting and packing at Anar Complex.</p></div>
+        </a>
+        <a class="fan-card" href="/footwear/products/">
+          <span>Footwear Fancy</span>
+          <div><h3>Women's <em>Footwear</em></h3><p>Fancy sandals, heels, flats, and everyday styles.</p></div>
+        </a>
+        <a class="fan-card" href="/footwear/products/">
+          <span>Footwear Fancy</span>
+          <div><h3>Men's <em>Collection</em></h3><p>Casual, smart, and festive footwear for men.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- TWO CLEAR INDEPENDENT BUSINESS DESTINATIONS -->
+    <section id="divisions" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Two Independent Shopping Divisions</span>
+          <h2>Choose Your <em>Destination</em></h2>
+          <p>Each business has its own home, products, about us, and contact pages under breezefootwear.com.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="luxe-card">
+            <img src="/assets/logo-craft-house.jpg" alt="BREEZE Craft House official logo" class="logo-circle" style="margin-bottom:16px">
+            <span class="eyebrow">Craft &amp; Stationery Essentials</span>
+            <h2 style="font-size:2.1rem;margin-bottom:10px">BREEZE <em>Craft House</em></h2>
+            <p>Stationery essentials, art &amp; craft supplies, decorative flowers, gift hampers, school supplies, and creative accessories at Anar Complex, Near Bazar, P.O. Kalanad, Melparamba, Kasaragod 671317.</p>
+            <div class="hero-cta-row" style="margin-top:20px">
+              <a class="btn btn-gold" href="/craft-house/">Explore Craft House</a>
+              <a class="btn btn-outline" href="/craft-house/products/">Products</a>
+            </div>
+          </article>
+
+          <article class="luxe-card">
+            <img src="/assets/logo-footwear-fancy.jpg" alt="BREEZE Footwear Fancy official logo" class="logo-wide" style="margin-bottom:16px">
+            <span class="eyebrow">Featuring Male &amp; Female</span>
+            <h2 style="font-size:2.1rem;margin-bottom:10px">BREEZE <em>Footwear Fancy</em></h2>
+            <p>Men's footwear, women's footwear, fancy sandals, casual wear, heels, flats, and new arrivals in Kasaragod—available for in-store visits and direct WhatsApp enquiries.</p>
+            <div class="hero-cta-row" style="margin-top:20px">
+              <a class="btn btn-gold" href="/footwear/">Explore Footwear</a>
+              <a class="btn btn-outline" href="/footwear/products/">Products</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local SEO Brand Overview -->
+    <section class="section">
+      <div class="container">
+        <div class="promo-banner">
+          <div style="max-width:42rem">
+            <span class="eyebrow">Melparamba · Kalanad · Kasaragod, Kerala</span>
+            <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:10px">Your Connected <span class="script-accent">Breeze</span> Retail Experience</h2>
+            <p style="color:var(--ink-mid)">Looking for a trusted craft shop, stationery shop, gift shop, or footwear shop in Kasaragod? Both BREEZE divisions welcome families, students, and visitors in Melparamba and via direct phone, email, and Instagram enquiry.</p>
+          </div>
+          <div class="hero-cta-row">
+            <a class="btn btn-gold" href="/contact/">Contact Us</a>
+            <a class="btn btn-outline" href="/about/">About BREEZE</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>BREEZE</h3>
+          <p>breezefootwear.com — Official website for BREEZE Craft House and BREEZE Footwear Fancy in Melparamba, Kalanad, Kasaragod, Kerala.</p>
+        </div>
+        <div>
+          <h3>BREEZE Craft House</h3>
+          <p><a href="tel:+916282618280">+91 62826 18280</a> · <a href="tel:+917034360086">+91 70343 60086</a><br>
+          <a href="https://www.instagram.com/crafthousein.ksd/" target="_blank" rel="noopener noreferrer">@crafthousein.ksd</a><br>
+          Anar Complex, Near Bazar, P.O. Kalanad, Melparamba, Kasaragod 671317</p>
+        </div>
+        <div>
+          <h3>BREEZE Footwear Fancy</h3>
+          <p><a href="tel:+918086790086">+91 80867 90086</a><br>
+          <a href="mailto:breezefootwearfancy@gmail.com">breezefootwearfancy@gmail.com</a><br>
+          <a href="https://www.instagram.com/breeze.vlogss/" target="_blank" rel="noopener noreferrer">@breeze.vlogss</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© BREEZE · breezefootwear.com</span>
+        <span><a href="/craft-house/">Craft House</a> · <a href="/footwear/">Footwear</a> · <a href="/about/">About Us</a> · <a href="/contact/">Contact Us</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="/js/home-3d.js"></script>
+  <script src="/js/brand.js"></script>
+</body>
+</html>

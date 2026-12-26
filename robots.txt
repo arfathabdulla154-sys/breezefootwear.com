@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://breezefootwear.com/sitemap.xml
