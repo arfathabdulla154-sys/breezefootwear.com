@@ -625,7 +625,7 @@ texLoader.load('assets/logo-footwear-fancy.jpg', (tex) => {
   shoeLogoMat.map = tex; shoeLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
 // Fast, smooth champagne-gold intro completion (zero lag, instant Skip!)
-setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 2400);
+setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 2900);
 
 // ---------- Camera Choreography ----------
 const scrollShots = [
