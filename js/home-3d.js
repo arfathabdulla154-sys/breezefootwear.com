@@ -1,11 +1,7 @@
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Reflector } from 'three/addons/objects/Reflector.js';
+﻿import * as THREE from 'three';
 
 const mobile = innerWidth < 760;
+const lowEnd = mobile || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('scene');
 const loaderBar = document.getElementById('loader-bar');
@@ -22,13 +18,14 @@ if (skipBtn) skipBtn.addEventListener('click', () => { setProgress(100); loader 
 
 // ---------- WebGL Renderer (High-DPI / 4K-Ready) ----------
 const renderer = new THREE.WebGLRenderer({
-  canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true,
-});
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2.5));
-renderer.shadowMap.enabled = !mobile;
+  canvas, antialias: !lowEnd, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lowEnd ? 1.25 : 1.5));
+renderer.shadowMap.enabled = !lowEnd;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.86;
+renderer.toneMappingExposure = 0.96;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
@@ -37,14 +34,49 @@ scene.fog = new THREE.Fog('#06070c', 22, 52);
 
 const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.08, 90);
 
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), mobile ? 0.1 : 0.14, 0.32, 1.12));
-composer.addPass(new OutputPass());
+// Direct renderer.render() pipeline (removes 4 full-screen HDR bloom render targets per frame!)
 
-const maxAniso = renderer.capabilities.getMaxAnisotropy();
-const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.58, metalness: 0.05, ...extra });
-const emissiveMat = (color, intensity = 1.4) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.2, toneMapped: false });
+const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+const _geoCache = new Map();
+const _matCache = new Map();
+const _texCache = [];
+
+function getBoxGeo(w, h, d) {
+  const k = w + '_' + h + '_' + d;
+  let g = _geoCache.get(k);
+  if (!g) { g = new THREE.BoxGeometry(w, h, d); _geoCache.set(k, g); }
+  return g;
+}
+function getCylGeo(rt, rb, h, seg = 10) {
+  const k = 'c_' + rt + '_' + rb + '_' + h + '_' + seg;
+  let g = _geoCache.get(k);
+  if (!g) { g = new THREE.CylinderGeometry(rt, rb, h, seg); _geoCache.set(k, g); }
+  return g;
+}
+function getSphGeo(r, ws = 8, hs = 6) {
+  const k = 's_' + r + '_' + ws + '_' + hs;
+  let g = _geoCache.get(k);
+  if (!g) { g = new THREE.SphereGeometry(r, ws, hs); _geoCache.set(k, g); }
+  return g;
+}
+function mat(color, extra = {}) {
+  const k = color + '|' + (extra.roughness ?? 0.58) + '|' + (extra.metalness ?? 0.05) + '|' + (extra.transparent ? extra.opacity : 1) + '|' + (extra.map ? extra.map.uuid : '') + '|' + (extra.bumpMap ? extra.bumpMap.uuid : '');
+  let m = _matCache.get(k);
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({ color, roughness: 0.58, metalness: 0.05, ...extra });
+    _matCache.set(k, m);
+  }
+  return m;
+}
+function emissiveMat(color, intensity = 1.4) {
+  const k = 'em|' + color + '|' + intensity;
+  let m = _matCache.get(k);
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.25, toneMapped: true });
+    _matCache.set(k, m);
+  }
+  return m;
+}
 
 function addMesh(geo, material, x, y, z, parent = scene, shadow = true) {
   const m = new THREE.Mesh(geo, material);
@@ -55,11 +87,11 @@ function addMesh(geo, material, x, y, z, parent = scene, shadow = true) {
   return m;
 }
 const box = (w, h, d, material, x, y, z, parent = scene, shadow = true) =>
-  addMesh(new THREE.BoxGeometry(w, h, d), material, x, y, z, parent, shadow);
+  addMesh(getBoxGeo(w, h, d), material, x, y, z, parent, shadow);
 
 // ---------- Procedural PBR Textures ----------
 function createPaverMaps() {
-  const S = 1024;
+  const S = lowEnd ? 256 : 512;
   const col = document.createElement('canvas'); col.width = S; col.height = S;
   const bmp = document.createElement('canvas'); bmp.width = S; bmp.height = S;
   const cg = col.getContext('2d'), bg = bmp.getContext('2d');
@@ -86,7 +118,7 @@ function createPaverMaps() {
 }
 
 function createFlutedWoodMaps(repX = 2.0) {
-  const S = 1024;
+  const S = lowEnd ? 256 : 512;
   const col = document.createElement('canvas'); col.width = S; col.height = S;
   const bmp = document.createElement('canvas'); bmp.width = S; bmp.height = S;
   const cg = col.getContext('2d'), bg = bmp.getContext('2d');
@@ -127,7 +159,7 @@ function createCreamTileTexture(repX = 4, repY = 7) {
 }
 
 function createCraftShelfBackdrop(variant = 'left') {
-  const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const W = lowEnd ? 384 : 512, H = lowEnd ? 192 : 256, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.fillStyle = '#dcd4c6'; g.fillRect(0, 0, W, H);
   const cols = variant === 'left'
     ? ['#ea98ad', '#6db896', '#f2cf66', '#a88fd8', '#dd4e5e', '#76b6e6', '#eee8dd', '#1d1d22', '#e58042']
@@ -149,7 +181,7 @@ function createCraftShelfBackdrop(variant = 'left') {
 }
 
 function createShoeBoxBackdrop() {
-  const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const W = lowEnd ? 384 : 512, H = lowEnd ? 192 : 256, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.fillStyle = '#cac4ba'; g.fillRect(0, 0, W, H);
   const cols = ['#e6bd42', '#2990cc', '#dc4e4e', '#ece7de', '#e58e42', '#9acba9', '#ce8e9a', '#393c44'];
   for (let r = 0; r < 6; r++) {
@@ -224,12 +256,11 @@ scene.add(new THREE.HemisphereLight('#6f7ca6', '#211b17', 0.42));
 const streetDir = new THREE.DirectionalLight('#ffebd0', 0.55);
 streetDir.position.set(2, 9, 12);
 if (!mobile) {
-  streetDir.castShadow = true; streetDir.shadow.mapSize.set(1024, 1024);
+  streetDir.castShadow = true; streetDir.shadow.mapSize.set(512, 512);
   Object.assign(streetDir.shadow.camera, { left: -9, right: 9, top: 8, bottom: -4 });
 }
 scene.add(streetDir);
-const spillL = new THREE.PointLight('#ffe8c4', 4.2, 8); spillL.position.set(-2.05, 2.7, 2.1); scene.add(spillL);
-const spillR = new THREE.PointLight('#fff0d6', 4.2, 8); spillR.position.set(2.05, 2.7, 2.1); scene.add(spillR);
+const spillMain = new THREE.PointLight('#ffe8c4', 5.4, 12); spillMain.position.set(0, 2.8, 2.4); scene.add(spillMain);
 
 // ---------- Shared Materials ----------
 const paverMaps = createPaverMaps();
@@ -255,16 +286,10 @@ box(4.2, 3.3, 9.5, mat('#141c2b', { roughness: 0.55, metalness: 0.3 }), -6.25, 1
 box(4.2, 3.3, 9.5, mat('#201618', { roughness: 0.65 }), 6.25, 1.65, -4.75, scene, false);
 box(3.8, 0.9, 0.18, emissiveMat('#7a1c22', 0.45), 6.25, 3.7, 0.08, scene, false);
 
-// Real Planar Mirror Floor Reflection beneath semi-transparent glossy porcelain tiles
-if (!mobile) {
-  const floorMirror = new Reflector(new THREE.PlaneGeometry(9.8, 10.8), {
-    clipBias: 0.004, textureWidth: 1024, textureHeight: 1024, color: 0xd8d0c2,
-  });
-  floorMirror.rotation.x = -Math.PI / 2; floorMirror.position.set(0.8, 0.004, -5.1); scene.add(floorMirror);
-}
+// Glossy porcelain floor tile (removed full-scene planar Reflector pass — halves draw calls & GPU time!)
 const floorTileMesh = new THREE.Mesh(
   new THREE.PlaneGeometry(9.8, 10.8),
-  new THREE.MeshStandardMaterial({ map: creamTileTex, roughness: 0.14, metalness: 0.04, transparent: true, opacity: mobile ? 0.98 : 0.72 })
+  new THREE.MeshStandardMaterial({ map: creamTileTex, roughness: 0.16, metalness: 0.14 })
 );
 floorTileMesh.rotation.x = -Math.PI / 2; floorTileMesh.position.set(0.8, 0.012, -5.1); floorTileMesh.receiveShadow = true; scene.add(floorTileMesh);
 
@@ -277,8 +302,8 @@ const bulbCols = ['#ffd166', '#ff595e', '#4cc9f0', '#80ed99', '#ffeaa7'];
 for (let i = 0; i < 26; i++) {
   const bx = -4.1 + (i / 25) * 8.2, sag = Math.abs(Math.sin((i / 25) * Math.PI * 3)) * 0.06;
   const bm = emissiveMat(bulbCols[i % bulbCols.length], 1.45);
-  addMesh(new THREE.SphereGeometry(0.026, 8, 8), bm, bx, 3.12 - sag, 2.06, scene, false);
-  stringBulbs.push({ mat: bm, phase: i * 0.6 });
+  addMesh(getSphGeo(0.026, 6, 5), bm, bx, 3.12 - sag, 2.06, scene, false);
+  if (i < bulbCols.length) stringBulbs.push({ mat: bm, phase: i * 1.1 });
 }
 
 // Backlit Dual-Brand Fascia Sign
@@ -318,11 +343,11 @@ function createGlassDoor(pivotX, width, side, key, label) {
 
 function addPottedPlant(x, y, z, scale = 1, parent = scene, flowerCol = null) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(scale);
-  addMesh(new THREE.CylinderGeometry(0.11, 0.08, 0.18, 12), frameWhiteMat, 0, 0.09, 0, g, false);
+  addMesh(getCylGeo(0.11, 0.08, 0.18, 8), frameWhiteMat, 0, 0.09, 0, g, false);
   const f1 = mat('#204a2b', { roughness: 0.62 }), f2 = mat('#356a41', { roughness: 0.56 });
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < (lowEnd ? 5 : 7); i++) {
     const a = (i / 9) * Math.PI * 2;
-    const lf = addMesh(new THREE.SphereGeometry(0.068, 10, 8), i % 2 ? f1 : f2, Math.cos(a) * 0.072, 0.24 + (i % 3) * 0.04, Math.sin(a) * 0.072, g, false);
+    const lf = addMesh(getSphGeo(0.068, 6, 5), i % 2 ? f1 : f2, Math.cos(a) * 0.072, 0.24 + (i % 3) * 0.04, Math.sin(a) * 0.072, g, false);
     lf.scale.set(0.65, 1.5, 0.42);
     lf.rotation.set(Math.sin(a) * 0.45, a, Math.cos(a) * 0.45);
   }
@@ -332,7 +357,7 @@ function addPottedPlant(x, y, z, scale = 1, parent = scene, flowerCol = null) {
     const coreMat = mat(flowerCol, { roughness: 0.55 });
     [[0, 0.36, 0], [0.055, 0.32, 0.04], [-0.05, 0.33, -0.03]].forEach(([bx, by, bz]) => {
       addMesh(new THREE.TorusGeometry(0.026, 0.014, 7, 12), petalMat, bx, by, bz, g, false).rotation.x = Math.PI / 2;
-      addMesh(new THREE.SphereGeometry(0.02, 8, 8), coreMat, bx, by + 0.008, bz, g, false);
+      addMesh(getSphGeo(0.02, 6, 5), coreMat, bx, by + 0.008, bz, g, false);
     });
   }
   parent.add(g);
@@ -353,7 +378,7 @@ function addShoe(x, y, z, color, style = 'heel', rotY = 0, parent = scene) {
   const sole = mat('#1d1917', { roughness: 0.55 });
   if (style === 'heel') { addMesh(heelGeo, upper, 0, 0.005, 0, g, false); box(0.016, 0.095, 0.016, sole, -0.098, 0.048, 0, g, false); }
   else if (style === 'wedge') { box(0.22, 0.052, 0.066, mat('#b49065'), 0, 0.026, 0, g, false).rotation.z = -0.08; box(0.09, 0.035, 0.068, upper, 0.045, 0.062, 0, g, false); box(0.065, 0.055, 0.066, upper, -0.065, 0.072, 0, g, false); }
-  else if (style === 'loafer') { box(0.24, 0.024, 0.082, sole, 0, 0.012, 0, g, false); box(0.21, 0.056, 0.078, upper, 0, 0.048, 0, g, false); addMesh(new THREE.SphereGeometry(0.04, 8, 8), upper, 0.09, 0.044, 0, g, false).scale.set(1.25, 0.7, 0.96); }
+  else if (style === 'loafer') { box(0.24, 0.024, 0.082, sole, 0, 0.012, 0, g, false); box(0.21, 0.056, 0.078, upper, 0, 0.048, 0, g, false); addMesh(getSphGeo(0.04, 6, 5), upper, 0.09, 0.044, 0, g, false).scale.set(1.25, 0.7, 0.96); }
   else { box(0.22, 0.018, 0.074, sole, 0, 0.009, 0, g, false); box(0.06, 0.024, 0.076, upper, 0.04, 0.028, 0, g, false); box(0.04, 0.024, 0.076, upper, -0.04, 0.028, 0, g, false); }
   parent.add(g);
 }
@@ -400,8 +425,7 @@ addPottedPlant(-3.72, 0.08, 0.35, 1.45, craft); addPottedPlant(-0.42, 0.08, 0.35
 box(0.05, 0.03, 5.4, emissiveMat('#fff6e5', 1.35), -3.02, 3.2, -3.9, craft, false);
 box(0.05, 0.03, 5.4, emissiveMat('#fff6e5', 1.35), -1.08, 3.2, -3.9, craft, false);
 box(2.1, 0.03, 0.05, emissiveMat('#fff6e5', 1.35), -2.05, 3.2, -6.4, craft, false);
-const craftL1 = new THREE.PointLight('#ffebd0', 4.6, 8.5); craftL1.position.set(-2.05, 2.75, -2.8); scene.add(craftL1);
-const craftL2 = new THREE.PointLight('#ffdfa0', 5.2, 7.5); craftL2.position.set(-2.05, 2.25, -6.1); scene.add(craftL2);
+const craftL = new THREE.PointLight('#ffebd0', 7.2, 11.5); craftL.position.set(-2.05, 2.65, -4.3); scene.add(craftL);
 
 const fan = new THREE.Group(); fan.position.set(-2.05, 3.04, -3.3);
 addMesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 8), creamRackMat, 0, 0.12, 0, fan, false);
@@ -424,7 +448,7 @@ for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) box(0.42, 0.32, 0.42, bi
 
 // Replace geometric flower balls with photorealistic botanical rose & foliage wall panels + real bouquet on counter!
 function createRoseWallTexture(variant = 'red') {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
+  const c = document.createElement('canvas'); c.width = lowEnd ? 256 : 384; c.height = lowEnd ? 512 : 768;
   const g = c.getContext('2d');
   // Deep natural botanical foliage shadow backing
   g.fillStyle = '#182b1d'; g.fillRect(0, 0, 512, 1024);
@@ -528,9 +552,7 @@ for (let t = 0; t < 6; t++) {
 box(0.06, 0.04, 5.2, frameWhiteMat, 2.32, 3.16, -4.6, shoe, false);
 [-2.6, -3.9, -5.2, -6.5].forEach((sz) => { addMesh(new THREE.CylinderGeometry(0.04, 0.045, 0.14, 12), frameWhiteMat, 2.32, 3.08, sz, shoe, false).rotation.x = 0.4; });
 
-const shoeL1 = new THREE.PointLight('#fff0d2', 4.6, 8.5); shoeL1.position.set(2.05, 2.75, -2.5); scene.add(shoeL1);
-const shoeL2 = new THREE.PointLight('#ffe2a6', 5.2, 8.5); shoeL2.position.set(2.05, 2.75, -6.2); scene.add(shoeL2);
-const shoeL3 = new THREE.PointLight('#fff0d2', 4.5, 7.5); shoeL3.position.set(2.05, 2.75, -9.0); scene.add(shoeL3);
+const shoeL = new THREE.PointLight('#fff0d2', 7.6, 13.5); shoeL.position.set(2.05, 2.75, -5.2); scene.add(shoeL);
 
 const shoeLogoFrame = box(1.9, 1.32, 0.05, mat('#060608', { roughness: 0.2 }), 0.14, 2.32, -2.6, shoe, false); shoeLogoFrame.rotation.y = Math.PI / 2;
 const shoeLogoGlow = box(1.98, 1.4, 0.02, emissiveMat('#c81e2b', 0.9), 0.11, 2.32, -2.6, shoe, false); shoeLogoGlow.rotation.y = Math.PI / 2;
@@ -603,7 +625,7 @@ texLoader.load('assets/logo-footwear-fancy.jpg', (tex) => {
   shoeLogoMat.map = tex; shoeLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
 // Fast, smooth champagne-gold intro completion (zero lag, instant Skip!)
-setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 2200);
+setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 650);
 
 // ---------- Camera Choreography ----------
 const scrollShots = [
@@ -616,7 +638,7 @@ const scrollShots = [
 
 const CINEMATIC_PATHS = {
   craft: {
-    label: 'Cinematic Tour · Breeze Craft House', duration: 15,
+    label: 'Cinematic Tour Â· Breeze Craft House', duration: 15,
     keyframes: [
       { pos: [-2.05, 1.68, 5.2], look: [-2.05, 1.75, -1.5], openCraft: 0.2 },
       { pos: [-2.05, 1.52, 1.9], look: [-2.05, 1.6, -6.2], openCraft: 1.0 },
@@ -628,7 +650,7 @@ const CINEMATIC_PATHS = {
     ],
   },
   footwear: {
-    label: 'Cinematic Tour · Breeze Footwear & Fancy', duration: 17,
+    label: 'Cinematic Tour Â· Breeze Footwear & Fancy', duration: 17,
     keyframes: [
       { pos: [1.55, 1.68, 5.4], look: [2.05, 1.75, -1.5], openFoot: 0.2 },
       { pos: [1.35, 1.52, 2.0], look: [2.15, 1.52, -6.5], openFoot: 1.0 },
@@ -645,9 +667,9 @@ const state = { p: 0 };
 let mode = 'scroll', activeZone = 'exterior', tourTimer = 0;
 const freeCam = { pos: new THREE.Vector3(0, 1.9, 9.5), targetPos: new THREE.Vector3(0, 1.9, 9.5), yaw: 0, pitch: 0, targetYaw: 0, targetPitch: 0, dragging: false, lx: 0, ly: 0 };
 const FREE_PRESETS = {
-  exterior: { pos: [0, 2.1, 9.8], yaw: 0, pitch: -0.02, label: 'Free Look · Exterior' },
-  craft: { pos: [-2.05, 1.48, -1.5], yaw: 0, pitch: 0.04, label: 'Free Look · Breeze Craft House (Drag 360°)' },
-  footwear: { pos: [1.8, 1.48, -1.7], yaw: -0.1, pitch: 0.02, label: 'Free Look · Breeze Footwear & Fancy (Drag 360°)' },
+  exterior: { pos: [0, 2.1, 9.8], yaw: 0, pitch: -0.02, label: 'Free Look Â· Exterior' },
+  craft: { pos: [-2.05, 1.48, -1.5], yaw: 0, pitch: 0.04, label: 'Free Look Â· Breeze Craft House (Drag 360Â°)' },
+  footwear: { pos: [1.8, 1.48, -1.7], yaw: -0.1, pitch: 0.02, label: 'Free Look Â· Breeze Footwear & Fancy (Drag 360Â°)' },
 };
 
 const dockBtns = document.querySelectorAll('[data-home-view]');
@@ -670,6 +692,13 @@ function switchHomeView(zone, instant = false) {
     doors.footwear.open = doors.footwear.target = zone === 'footwear' ? 1.0 : 0.25;
   } else {
     freeCam.pos.copy(camera.position);
+    if (window.gsap) {
+      if (activeCamTween) activeCamTween.kill();
+      activeCamTween = gsap.to(freeCam.pos, {
+        x: freeCam.targetPos.x, y: freeCam.targetPos.y, z: freeCam.targetPos.z,
+        duration: 1.15, ease: 'power3.inOut'
+      });
+    }
     doors.craft.target = zone === 'craft' ? 1.0 : 0.25;
     doors.footwear.target = zone === 'footwear' ? 1.0 : 0.25;
   }
@@ -693,18 +722,53 @@ if (location.hash === '#craft') { setProgress(100); loader && loader.classList.a
 else if (location.hash === '#footwear') { setProgress(100); loader && loader.classList.add('done'); switchHomeView('footwear', true); }
 else if (location.hash === '#skip') { setProgress(100); loader && loader.classList.add('done'); }
 
-function resize() {
-  const hero = document.querySelector('.hero-3d');
-  const w = hero ? hero.clientWidth : innerWidth;
-  const h = hero ? hero.clientHeight : innerHeight;
-  renderer.setSize(w, h, false); composer.setSize(w, h);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-}
-addEventListener('resize', resize); resize();
+const heroSection = document.querySelector('.hero-3d');
+let isHeroVisible = true;
+let isTabVisible = !document.hidden;
+let needsStaticRender = true;
+let activeCamTween = null;
 
-const tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3(), tmpD = new THREE.Vector3();
+function resize() {
+  const w = heroSection ? heroSection.clientWidth : innerWidth;
+  const h = heroSection ? heroSection.clientHeight : innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.fov = camera.aspect < 0.85 ? 60 : 46; camera.updateProjectionMatrix();
+  needsStaticRender = true;
+}
+let resizeRaf = 0;
+addEventListener('resize', () => {
+  if (resizeRaf) return;
+  resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; resize(); });
+}, { passive: true });
+resize();
+
+// Pause 3D loop completely when hero scrolls off-screen or tab is hidden!
+if ('IntersectionObserver' in window && heroSection) {
+  new IntersectionObserver((entries) => {
+    isHeroVisible = entries[0].isIntersecting;
+    if (isHeroVisible) needsStaticRender = true;
+  }, { threshold: 0.02 }).observe(heroSection);
+}
+document.addEventListener('visibilitychange', () => {
+  isTabVisible = !document.hidden;
+  if (isTabVisible) needsStaticRender = true;
+});
+
+// Clean GPU memory disposal on unload
+addEventListener('pagehide', () => {
+  renderer.setAnimationLoop(null);
+  if (activeCamTween) activeCamTween.kill();
+  _geoCache.forEach((g) => g.dispose());
+  _matCache.forEach((m) => m.dispose());
+  renderer.dispose();
+});
+
+const tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3(), tmpD = new THREE.Vector3(), tmpLookB = new THREE.Vector3();
 let lastMs = performance.now();
 renderer.setAnimationLoop((ms) => {
+  if (!isHeroVisible || !isTabVisible) return;
+  if (prefersReduced && !needsStaticRender) return;
+  needsStaticRender = false;
   const dt = Math.min(0.05, (ms - lastMs) / 1000); lastMs = ms;
   const t = prefersReduced ? 0 : ms * 0.001;
   fan.rotation.y = t * 4.5; orangeBlades.rotation.z = t * 5.2; glassesSpinner.rotation.y = t * 0.42;
@@ -716,12 +780,12 @@ renderer.setAnimationLoop((ms) => {
     const kfs = path.keyframes, scaled = (tourTimer / path.duration) * (kfs.length - 1);
     const idx = Math.min(Math.floor(scaled), kfs.length - 2), f = THREE.MathUtils.smoothstep(scaled - idx, 0, 1);
     tmpP.set(...kfs[idx].pos).lerp(tmpD.set(...kfs[idx + 1].pos), f);
-    tmpL.set(...kfs[idx].look).lerp(new THREE.Vector3(...kfs[idx + 1].look), f);
+    tmpL.set(...kfs[idx].look).lerp(tmpLookB.set(...kfs[idx + 1].look), f);
     camera.position.lerp(tmpP, 0.08); camera.lookAt(tmpL);
     doors.craft.target = kfs[idx + 1].openCraft ?? 0.25; doors.footwear.target = kfs[idx + 1].openFoot ?? 0.25;
     if (tourTimer >= path.duration) enterFreeLook(activeZone);
   } else if (mode === 'free') {
-    freeCam.pos.lerp(freeCam.targetPos, 0.07);
+    if (!activeCamTween || !activeCamTween.isActive()) freeCam.pos.lerp(freeCam.targetPos, 0.08);
     freeCam.yaw = THREE.MathUtils.lerp(freeCam.yaw, freeCam.targetYaw, 0.09);
     freeCam.pitch = THREE.MathUtils.lerp(freeCam.pitch, freeCam.targetPitch, 0.09);
     camera.position.copy(freeCam.pos);
@@ -741,5 +805,5 @@ renderer.setAnimationLoop((ms) => {
     d.open = THREE.MathUtils.lerp(d.open, d.target, 0.06);
     d.group.rotation.y = d.dir * d.open * 1.15;
   });
-  composer.render();
+  renderer.render(scene, camera);
 });
