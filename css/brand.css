@@ -250,8 +250,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   opacity: 1;
 }
 
-/* Remove hazy sweeps and murky blobs completely for crisp studio clarity */
-.cine-sweep, .cine-spotlight, .gold-halo { display: none; }
+/* Remove hazy sweeps, blobs, and round orbital rings */
+.cine-sweep, .cine-spotlight, .gold-halo, .gold-ring-thin, .gold-ring-outer { display: none; }
 
 /* Single crisp hairline gold ray shooting LEFT -> RIGHT */
 .cine-flare {
@@ -340,30 +340,28 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   perspective: 1200px; transform-style: preserve-3d;
 }
 
-/* Crisp 360° 3D rotating circular logo emblem — ZERO muddy blur/shadow */
+/* Clean straight ZOOM-IN logo emblem — NO spin, NO rings, zero mud */
 .gold-logo-wrap {
   position: relative; padding: 4px; border-radius: 50%;
   background: linear-gradient(135deg, #FFF6D6 0%, #DFB954 45%, #F5E2A0 100%);
   border: 1px solid #FFF6D6;
   box-shadow: none;
-  backface-visibility: visible;
-  transform-style: preserve-3d;
   opacity: 0;
-  transform: perspective(1200px) rotateY(-360deg) scale(0.72);
-  animation: goldLogo360 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  transform: scale(0.42);
+  animation: goldLogoZoomIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
 }
 
 .gold-logo-3d {
-  width: 126px; height: 126px; border-radius: 50%; object-fit: cover; display: block;
+  width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block;
   background: #FFFFFF;
 }
-@keyframes goldLogo360 {
-  0% { opacity: 0; transform: perspective(1200px) rotateY(-360deg) scale(0.72); }
-  25% { opacity: 1; }
-  100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+@keyframes goldLogoZoomIn {
+  0% { opacity: 0; transform: scale(0.42); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
 }
 
-/* Razor-sharp solid champagne-ivory wordmark (no muddy text blur) */
+/* Razor-sharp solid champagne-ivory wordmark — subtle zoom settle */
 .gold-wordmark {
   margin-top: 26px;
   font-family: var(--font-heading); font-weight: 600;
@@ -372,18 +370,25 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   color: #F5E4AE;
   background: none;
   -webkit-background-clip: border-box; background-clip: border-box;
-  opacity: 0; transform: translateX(-60px);
-  animation: goldWordCleanLTR 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  opacity: 0; transform: scale(0.88);
+  animation: goldWordZoomIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
 }
-@keyframes goldWordCleanLTR { to { opacity: 1; transform: translateX(0); } }
+@keyframes goldWordZoomIn { to { opacity: 1; transform: scale(1); } }
 
 .gold-tagline {
   margin-top: 10px;
   font-family: var(--font-body); font-weight: 400;
   font-size: clamp(0.58rem, 2.2vw, 0.7rem); letter-spacing: clamp(0.08em, 0.8vw, 0.22em); text-transform: uppercase;
   color: rgba(255, 248, 224, 0.78); max-width: 90vw; text-align: center; line-height: 1.5;
-  opacity: 0; transform: translateX(-40px);
-  animation: goldWordCleanLTR 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.68s forwards;
+  opacity: 0; transform: scale(0.92);
+  animation: goldWordZoomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards;
+}
+
+/* Gentle zoom-forward push as the gold slide wipes out */
+#breeze-loader.done .gold-loader-core {
+  transform: scale(1.12);
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
 }
 
 .loader-track {
