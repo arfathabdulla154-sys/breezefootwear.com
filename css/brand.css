@@ -16,19 +16,19 @@
   --warm-ivory: #F5F0D6;
   --champagne-gold: #C5AF8D;
 
-  --ink-deep: #181410;
-  --ink-mid: #3A3229;
-  --ink-soft: #645646;
-  --line-gold: rgba(138, 114, 72, 0.28);
+  --ink-deep: #141210;
+  --ink-mid: #383229;
+  --ink-soft: #665B49;
+  --line-gold: rgba(200, 168, 82, 0.4);
 
-  --grad-1: linear-gradient(180deg, #EFE9DC 0%, #E7DEC9 100%);
-  --grad-2: linear-gradient(180deg, #E8E0CE 0%, #DFD4BC 100%);
-  --grad-3: linear-gradient(180deg, #F1ECE1 0%, #E6DCC8 100%);
-  --grad-gold-card: #F2ECE0;
-  --grad-gold-bar: rgba(239, 233, 220, 0.96);
-  --grad-gold-deep: #1A1612;
-  --grad-gold-noir: #14110E;
-  --gold-edge: rgba(138, 114, 72, 0.36);
+  --grad-1: linear-gradient(145deg, #FAF6EB 0%, #F3E8C8 55%, #EAD69B 100%);
+  --grad-2: linear-gradient(145deg, #F5ECD4 0%, #ECDA9E 100%);
+  --grad-3: linear-gradient(135deg, #FBF8F0 0%, #F2E6C3 62%, #E8D295 100%);
+  --grad-gold-card: linear-gradient(150deg, #FBF8F0 0%, #F4EBD2 58%, #EBD79F 100%);
+  --grad-gold-bar: linear-gradient(110deg, rgba(251, 248, 240, 0.96) 0%, rgba(244, 233, 200, 0.95) 60%, rgba(234, 212, 152, 0.95) 100%);
+  --grad-gold-deep: #141210;
+  --grad-gold-noir: #0E0D0C;
+  --gold-edge: rgba(200, 168, 82, 0.52);
 
   --font-heading: "Bodoni Moda", Georgia, serif;
   --font-body: "Montserrat", system-ui, -apple-system, sans-serif;
@@ -75,10 +75,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   position: fixed; inset: 0 0 auto; z-index: 60; min-height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px clamp(16px, 4vw, 5vw);
-  background: rgba(242, 236, 224, 0.94);
+  background: var(--grad-gold-bar);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(138, 114, 72, 0.26);
-  box-shadow: 0 2px 14px rgba(24, 19, 13, 0.05);
+  border-bottom: 1px solid rgba(200, 168, 82, 0.48);
+  box-shadow: 0 4px 18px rgba(14, 13, 12, 0.06);
 }
 
 .brand-link {
@@ -126,8 +126,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* Sub-division internal bar (HOME | PRODUCTS | ABOUT US | CONTACT US) */
 .division-bar {
-  background: #E7DEC9;
-  border-bottom: 1px solid rgba(138, 114, 72, 0.26);
+  background: linear-gradient(110deg, #F5ECD4 0%, #EDE0B8 55%, #E7D296 100%);
+  border-bottom: 1px solid rgba(200, 168, 82, 0.45);
   padding: 10px clamp(16px, 4vw, 5vw); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
 .division-label { font-weight: 600; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-deep); }
@@ -156,11 +156,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 .btn-gold:hover { background: #2D251C; border-color: #8A7248; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(24, 19, 13, 0.2); }
 .btn-outline {
-  background: transparent;
-  color: #1A1612; border: 1px solid #8A7248;
+  background: linear-gradient(135deg, #FBF8F0 0%, #F1E4BC 100%);
+  color: #141210; border: 1px solid #C8A852;
   box-shadow: none;
 }
-.btn-outline:hover { background: #E4DAC4; border-color: #1A1612; transform: translateY(-2px); }
+.btn-outline:hover { background: linear-gradient(135deg, #F4E9C6 0%, #E7D08A 100%); border-color: #141210; transform: translateY(-2px); }
 
 /* Layout helpers */
 .page-shell { padding-top: var(--nav-h); width: 100%; max-width: 100vw; overflow-x: clip; }
@@ -212,31 +212,50 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 /* =====================================================================
-   CLEAN BLACK LAUNCH SCREEN — LEFT -> RIGHT WITH TWINKLING STARS
-   Solid obsidian black (no muddy gradient blobs inside black).
+   CINEMATIC 3D LAUNCH — CLEAN BLACK + TWINKLING STARS + GOLD SLIDE
+   Pure obsidian black (zero muddy gradient blobs), 3D tilted gold rings,
+   3D logo entrance left -> right, and sleek gold slide exit transition.
    ===================================================================== */
 #breeze-loader {
   position: fixed; inset: 0; z-index: 140;
-  background: #0B0A09;
+  background: #080706;
   display: grid; place-items: center; overflow: hidden;
+  perspective: 1200px;
   transform: translateX(0%);
   will-change: transform, opacity;
-  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease 0.6s, visibility 0.9s ease;
+  transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1) 0.14s, opacity 0.35s ease 0.78s, visibility 0.95s ease 0.14s;
 }
 #breeze-loader.done { transform: translateX(104%); opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* Hairline muted-brass edge leading the curtain wipe to the RIGHT */
-.cine-edge {
-  position: absolute; top: 0; left: 0; bottom: 0; width: 2px; pointer-events: none;
-  background: #BFA982;
-  box-shadow: 0 0 16px 2px rgba(191, 169, 130, 0.35);
-  opacity: 0.9;
+/* Sleek metallic logo-gold slide panel slicing LEFT -> RIGHT on exit */
+.cine-gold-slide {
+  position: absolute; top: 0; left: -24%; width: 22%; height: 100%; z-index: 8; pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(232, 208, 139, 0.28) 28%, #EAD28B 52%, #FAF3DA 58%, #DFC06E 74%, transparent 100%);
+  transform: translateX(0) skewX(-10deg);
+  opacity: 0;
+}
+#breeze-loader.done .cine-gold-slide {
+  opacity: 1;
+  animation: goldSlideWipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes goldSlideWipe {
+  0% { transform: translateX(-20vw) skewX(-10deg); opacity: 0.9; }
+  65% { opacity: 1; }
+  100% { transform: translateX(135vw) skewX(-10deg); opacity: 0; }
 }
 
-/* Very subtle warm veil sweeping cleanly LEFT -> RIGHT */
+/* Crisp leading gold edge attached to the LEFT side of the curtain */
+.cine-edge {
+  position: absolute; top: 0; left: 0; bottom: 0; width: 3px; pointer-events: none; z-index: 9;
+  background: linear-gradient(180deg, transparent 0%, #DFC06E 22%, #FAF3DA 50%, #DFC06E 78%, transparent 100%);
+  box-shadow: 0 0 24px 4px rgba(234, 210, 139, 0.52);
+  opacity: 0.95;
+}
+
+/* Delicate light sweep passing LEFT -> RIGHT across the dark stage */
 .cine-sweep {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(191, 169, 130, 0.08) 50%, transparent 100%);
+  background: linear-gradient(100deg, transparent 0%, rgba(234, 210, 139, 0.12) 50%, transparent 100%);
   transform: translateX(-115%);
   animation: cineSweepLTR 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
@@ -247,91 +266,95 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   100% { transform: translateX(115%); opacity: 0; }
 }
 
-/* Kept disabled/minimal so the black stays crisp and pure */
 .cine-spotlight { display: none; }
 
-/* Hairline horizontal light line gliding LEFT -> RIGHT */
+/* Crisp hairline light ray gliding LEFT -> RIGHT */
 .cine-flare {
-  position: absolute; left: 0; top: 44%; width: min(560px, 85vw); height: 1px;
+  position: absolute; left: 0; top: 44%; width: min(620px, 90vw); height: 1px;
   transform: translateX(-110vw); opacity: 0; pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(212, 190, 148, 0.65) 55%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(234, 210, 139, 0.8) 55%, #FAF3DA 65%, transparent 100%);
+  box-shadow: 0 0 12px 1px rgba(234, 210, 139, 0.42);
   animation: cineFlareLTR 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 @keyframes cineFlareLTR {
   0% { opacity: 0; transform: translateX(-100vw); }
-  30% { opacity: 0.9; }
+  30% { opacity: 0.95; }
   85% { opacity: 0.5; }
   100% { opacity: 0; transform: translateX(100vw); }
 }
 
-/* Crisp thin single-stroke orbital brass rings (no glowing clouds) */
+/* True 3D orbital logo-gold rings rotating around the BREEZE emblem */
 .gold-halo {
   position: absolute;
   width: min(410px, 80vw); height: min(410px, 80vw);
   border-radius: 50%;
-  border: 1px solid rgba(191, 169, 130, 0.18);
-  transform: translateX(-60px) scale(0.86); opacity: 0;
+  border: 1px solid rgba(232, 208, 139, 0.24);
+  transform: translateX(-60px) scale(0.84); opacity: 0;
   animation: goldHaloLTR 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
   pointer-events: none;
 }
 @keyframes goldHaloLTR {
-  0% { opacity: 0; transform: translateX(-60px) scale(0.84); }
+  0% { opacity: 0; transform: translateX(-60px) scale(0.82); }
   100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 .gold-ring-thin {
   position: absolute;
-  width: min(286px, 60vw); height: min(286px, 60vw);
+  width: min(310px, 66vw); height: min(310px, 66vw);
   border-radius: 50%;
-  border: 1px solid transparent;
-  border-top-color: rgba(212, 190, 148, 0.52);
-  opacity: 0; transform: scale(0.88) rotate(-20deg);
-  animation: goldRingOrbit 2.0s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards, goldRingSpinCW 16s linear 0.6s infinite;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(250, 243, 218, 0.78);
+  border-right-color: rgba(223, 192, 110, 0.44);
+  transform: rotateX(64deg) rotateY(-12deg) rotateZ(0deg);
+  opacity: 0;
+  animation: ring3DFadeIn 1.4s ease 0.18s forwards, ring3DSpinA 6.5s linear 0.2s infinite;
   pointer-events: none;
 }
 .gold-ring-outer {
   position: absolute;
-  width: min(350px, 72vw); height: min(350px, 72vw);
+  width: min(350px, 74vw); height: min(350px, 74vw);
   border-radius: 50%;
-  border: 1px solid transparent;
-  border-bottom-color: rgba(191, 169, 130, 0.3);
-  opacity: 0; transform: scale(0.84) rotate(20deg);
-  animation: goldRingOrbit 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards, goldRingSpinCCW 22s linear 0.6s infinite;
+  border: 1.5px solid transparent;
+  border-bottom-color: rgba(223, 192, 110, 0.65);
+  border-left-color: rgba(250, 243, 218, 0.35);
+  transform: rotateX(-58deg) rotateY(16deg) rotateZ(0deg);
+  opacity: 0;
+  animation: ring3DFadeIn 1.5s ease 0.26s forwards, ring3DSpinB 8.5s linear 0.2s infinite;
   pointer-events: none;
 }
-@keyframes goldRingOrbit {
-  0% { opacity: 0; }
-  50% { opacity: 0.9; }
-  100% { opacity: 0.7; }
+@keyframes ring3DFadeIn { to { opacity: 0.92; } }
+@keyframes ring3DSpinA {
+  0% { transform: rotateX(64deg) rotateY(-12deg) rotateZ(0deg); }
+  100% { transform: rotateX(64deg) rotateY(-12deg) rotateZ(360deg); }
 }
-@keyframes goldRingSpinCCW { to { transform: scale(1) rotate(-340deg); } }
-@keyframes goldRingSpinCW { to { transform: scale(1) rotate(340deg); } }
+@keyframes ring3DSpinB {
+  0% { transform: rotateX(-58deg) rotateY(16deg) rotateZ(360deg); }
+  100% { transform: rotateX(-58deg) rotateY(16deg) rotateZ(0deg); }
+}
 
-/* Twinkling 4-point stars drifting cleanly LEFT -> RIGHT (replaces dots!) */
+/* Twinkling 4-point stars drifting cleanly LEFT -> RIGHT */
 .cine-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .cine-particles span {
   position: absolute; left: -24px;
   font-style: normal; line-height: 1;
-  color: #D4BE94;
-  font-size: 13px;
-  text-shadow: 0 0 8px rgba(212, 190, 148, 0.55);
-  opacity: 0;
-  animation: starLTR 4.2s linear infinite;
+  color: #EAD28B; font-size: 13px;
+  text-shadow: 0 0 10px rgba(234, 210, 139, 0.62);
+  opacity: 0; animation: starLTR 4.2s linear infinite;
 }
 .cine-particles span:nth-child(1) { top: 12%; font-size: 11px; animation-delay: 0.05s; animation-duration: 3.8s; }
-.cine-particles span:nth-child(2) { top: 20%; font-size: 18px; color: #EFE9DC; animation-delay: 0.8s; animation-duration: 4.5s; }
+.cine-particles span:nth-child(2) { top: 20%; font-size: 18px; color: #FAF3DA; animation-delay: 0.8s; animation-duration: 4.5s; }
 .cine-particles span:nth-child(3) { top: 28%; font-size: 9px; animation-delay: 0.3s; animation-duration: 3.4s; }
 .cine-particles span:nth-child(4) { top: 36%; font-size: 15px; animation-delay: 1.2s; animation-duration: 4.1s; }
-.cine-particles span:nth-child(5) { top: 44%; font-size: 10px; color: #EFE9DC; animation-delay: 0.15s; animation-duration: 3.6s; }
+.cine-particles span:nth-child(5) { top: 44%; font-size: 10px; color: #FAF3DA; animation-delay: 0.15s; animation-duration: 3.6s; }
 .cine-particles span:nth-child(6) { top: 53%; font-size: 17px; animation-delay: 0.95s; animation-duration: 4.4s; }
-.cine-particles span:nth-child(7) { top: 62%; font-size: 12px; color: #EFE9DC; animation-delay: 0.5s; animation-duration: 3.9s; }
+.cine-particles span:nth-child(7) { top: 62%; font-size: 12px; color: #FAF3DA; animation-delay: 0.5s; animation-duration: 3.9s; }
 .cine-particles span:nth-child(8) { top: 70%; font-size: 14px; animation-delay: 1.5s; animation-duration: 4.6s; }
 .cine-particles span:nth-child(9) { top: 78%; font-size: 10px; animation-delay: 0.65s; animation-duration: 3.7s; }
-.cine-particles span:nth-child(10) { top: 17%; font-size: 14px; color: #EFE9DC; animation-delay: 1.8s; animation-duration: 4.2s; }
+.cine-particles span:nth-child(10) { top: 17%; font-size: 14px; color: #FAF3DA; animation-delay: 1.8s; animation-duration: 4.2s; }
 .cine-particles span:nth-child(11) { top: 49%; font-size: 9px; animation-delay: 1.1s; animation-duration: 3.5s; }
-.cine-particles span:nth-child(12) { top: 66%; font-size: 16px; color: #EFE9DC; animation-delay: 0.25s; animation-duration: 4.3s; }
+.cine-particles span:nth-child(12) { top: 66%; font-size: 16px; color: #FAF3DA; animation-delay: 0.25s; animation-duration: 4.3s; }
 .cine-particles span:nth-child(13) { top: 85%; font-size: 13px; animation-delay: 1.4s; animation-duration: 4.0s; }
-.cine-particles span:nth-child(14) { top: 32%; font-size: 19px; color: #EFE9DC; animation-delay: 2.0s; animation-duration: 4.8s; }
+.cine-particles span:nth-child(14) { top: 32%; font-size: 19px; color: #FAF3DA; animation-delay: 2.0s; animation-duration: 4.8s; }
 @keyframes starLTR {
   0% { transform: translateX(0) rotate(0deg) scale(0.7); opacity: 0; }
   18% { opacity: 0.92; transform: translateX(20vw) rotate(24deg) scale(1); }
@@ -344,70 +367,77 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   position: relative; z-index: 3; text-align: center;
   display: flex; flex-direction: column; align-items: center;
   width: 100%; max-width: min(460px, 92vw); padding: 0 18px;
+  transform-style: preserve-3d;
 }
 
 .gold-logo-wrap {
-  position: relative; padding: 4px; border-radius: 50%;
-  border: 1.5px solid #BFA982;
-  background: #14110E;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  position: relative; padding: 5px; border-radius: 50%;
+  background: linear-gradient(135deg, #FAF3DA 0%, #E6CA7A 48%, #C8A44C 100%);
+  box-shadow: 0 0 38px rgba(234, 210, 139, 0.42), 0 18px 42px rgba(0, 0, 0, 0.7);
   opacity: 0;
-  transform: perspective(900px) translateX(-130px) rotateY(26deg) scale(0.84);
-  animation: goldLogoLTR 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+  transform: perspective(1100px) translateX(-160px) rotateY(42deg) rotateX(6deg) scale(0.76);
+  animation: goldLogo3DLTR 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
 }
 
 .gold-logo-3d {
-  width: 118px; height: 118px; border-radius: 50%; object-fit: cover; display: block;
-  background: #F5F0E6;
+  width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block;
+  background: #FAF5E6;
 }
-@keyframes goldLogoLTR {
-  0% { opacity: 0; transform: perspective(900px) translateX(-130px) rotateY(26deg) scale(0.84); }
-  100% { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0deg) scale(1); }
+@keyframes goldLogo3DLTR {
+  0% { opacity: 0; transform: perspective(1100px) translateX(-160px) rotateY(42deg) rotateX(6deg) scale(0.76); }
+  100% { opacity: 1; transform: perspective(1100px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); }
 }
 
 .gold-wordmark {
   margin-top: 24px;
   font-family: var(--font-heading); font-weight: 600;
-  font-size: clamp(2.2rem, 5.4vw, 3.5rem);
+  font-size: clamp(2.2rem, 5.4vw, 3.6rem);
   letter-spacing: 0.32em; text-indent: 0.32em; line-height: 1;
-  color: #E2CFA8;
-  opacity: 0; transform: translateX(-80px);
-  animation: goldWordLTR 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+  background: linear-gradient(110deg, #C8A852 0%, #F5E9C3 38%, #FAF3DA 50%, #DFC06E 66%, #C8A852 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 0; transform: perspective(900px) translateX(-90px) rotateY(16deg);
+  animation: goldWord3DLTR 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards, goldSheenLTR 2.6s linear 0.6s infinite;
 }
-@keyframes goldWordLTR { to { opacity: 1; transform: translateX(0); } }
+@keyframes goldWord3DLTR { to { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0deg); } }
+@keyframes goldSheenLTR {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
 
 .gold-tagline {
   margin-top: 10px;
   font-family: var(--font-body); font-weight: 400;
   font-size: clamp(0.58rem, 2.2vw, 0.7rem); letter-spacing: clamp(0.08em, 0.8vw, 0.22em); text-transform: uppercase;
-  color: rgba(239, 233, 220, 0.72); max-width: 90vw; text-align: center; line-height: 1.5;
+  color: rgba(250, 243, 218, 0.76); max-width: 90vw; text-align: center; line-height: 1.5;
   opacity: 0; transform: translateX(-56px);
-  animation: goldWordLTR 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.64s forwards;
+  animation: goldWord3DLTR 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.64s forwards;
 }
 
 .loader-track {
-  width: min(210px, 68vw); height: 1px; border-radius: 999px;
-  background: rgba(239, 233, 220, 0.18);
+  width: min(215px, 68vw); height: 2px; border-radius: 999px;
+  background: rgba(250, 243, 218, 0.16);
   margin: 22px auto 10px; overflow: hidden;
   display: flex; justify-content: flex-start;
 }
 #loader-bar {
   display: block; height: 100%; width: 0%;
-  background: #D4BE94;
+  background: linear-gradient(90deg, #C8A852, #FAF3DA, #DFC06E);
+  box-shadow: 0 0 10px rgba(234, 210, 139, 0.65);
   transition: width 0.24s ease;
 }
 #loader-pct {
-  font-size: 0.66rem; letter-spacing: 0.24em; color: rgba(212, 190, 148, 0.88); font-weight: 500;
+  font-size: 0.66rem; letter-spacing: 0.24em; color: #EAD28B; font-weight: 500;
 }
 .loader-skip {
   position: fixed; right: 5vw; bottom: 26px; z-index: 150;
-  background: transparent; color: rgba(239, 233, 220, 0.8);
-  border: 1px solid rgba(191, 169, 130, 0.45);
+  background: transparent; color: rgba(250, 243, 218, 0.84);
+  border: 1px solid rgba(223, 192, 110, 0.48);
   border-radius: 999px; padding: 7px 16px; font-size: 0.68rem; font-weight: 500;
   letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
-.loader-skip:hover { border-color: #D4BE94; color: #FFFFFF; }
+.loader-skip:hover { border-color: #FAF3DA; color: #FFFFFF; }
 
 /* =====================================================================
    HOMEPAGE HERO â€” CINEMATIC PORTAL + FULL 3D BREEZE BUILDING
@@ -432,11 +462,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 .hero-overlay-card {
   position: relative; overflow: hidden;
-  background: rgba(242, 236, 224, 0.96);
-  border: 1px solid rgba(138, 114, 72, 0.34);
+  background: linear-gradient(150deg, rgba(251, 248, 240, 0.97) 0%, rgba(244, 235, 210, 0.96) 58%, rgba(234, 214, 159, 0.96) 100%);
+  border: 1px solid rgba(200, 168, 82, 0.56);
   border-radius: 20px;
   padding: clamp(24px, 3vw, 36px);
-  box-shadow: 0 22px 54px rgba(12, 10, 8, 0.34);
+  box-shadow: 0 22px 54px rgba(10, 9, 8, 0.36);
 }
 .hero-overlay-card::before { display: none; }
 .hero-overlay-card > * { position: relative; z-index: 1; }
@@ -490,17 +520,17 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   border: 1px solid var(--line-gold); box-shadow: var(--shadow-soft);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
-.fan-card:nth-child(1) { background: #EFE9DC; transform: rotate(-7deg) translateY(18px); }
-.fan-card:nth-child(2) { background: #E5DCC8; transform: rotate(-3.5deg) translateY(6px); }
+.fan-card:nth-child(1) { background: linear-gradient(150deg, #FBF8F0 0%, #EFE2BA 100%); transform: rotate(-7deg) translateY(18px); }
+.fan-card:nth-child(2) { background: linear-gradient(150deg, #F6EED6 0%, #EAD69B 100%); transform: rotate(-3.5deg) translateY(6px); }
 .fan-card:nth-child(3) {
-  background: #14110E; color: #EFE9DC;
-  border-color: rgba(191, 169, 130, 0.5); transform: rotate(0deg) translateY(-10px);
-  box-shadow: 0 22px 48px rgba(12, 10, 8, 0.24);
+  background: #0E0D0C; color: #FAF3DA;
+  border-color: rgba(223, 192, 110, 0.55); transform: rotate(0deg) translateY(-10px);
+  box-shadow: 0 22px 48px rgba(10, 9, 8, 0.28);
 }
-.fan-card:nth-child(3) h3, .fan-card:nth-child(3) p, .fan-card:nth-child(3) span { color: #E5DCC8; }
-.fan-card:nth-child(3) span { color: #D4BE94; }
-.fan-card:nth-child(4) { background: #E5DCC8; transform: rotate(3.5deg) translateY(6px); }
-.fan-card:nth-child(5) { background: #EFE9DC; transform: rotate(7deg) translateY(18px); }
+.fan-card:nth-child(3) h3, .fan-card:nth-child(3) p, .fan-card:nth-child(3) span { color: #F5E9C3; }
+.fan-card:nth-child(3) span { color: #DFC06E; }
+.fan-card:nth-child(4) { background: linear-gradient(150deg, #F6EED6 0%, #EAD69B 100%); transform: rotate(3.5deg) translateY(6px); }
+.fan-card:nth-child(5) { background: linear-gradient(150deg, #FBF8F0 0%, #EFE2BA 100%); transform: rotate(7deg) translateY(18px); }
 .fan-card:hover { transform: rotate(0deg) translateY(-12px) scale(1.03); box-shadow: var(--shadow-gold); z-index: 3; }
 .fan-card h3 { font-size: 1.55rem; color: var(--ink-deep); margin-bottom: 8px; }
 .fan-card p { font-size: 0.82rem; color: var(--ink-mid); line-height: 1.5; }
@@ -743,7 +773,7 @@ body.page-ready .page-shell {
   .reveal-init { opacity: 1 !important; transform: none !important; }
   .scroll-emblem, .cine-particles, .gold-ring-thin, .gold-ring-outer, .gold-wordmark { animation: none !important; }
   .cine-spotlight, .cine-sweep, .cine-flare, .cine-edge, .gold-halo, .gold-logo-wrap, .gold-wordmark, .gold-tagline { opacity: 1 !important; transform: none !important; }
-  .cine-sweep, .cine-flare, .cine-edge { display: none; }
+  .cine-sweep, .cine-flare, .cine-edge, .cine-gold-slide { display: none; }
   .cine-particles { display: none; }
   .btn::after, .bq-btn::after { display: none; }
 }
