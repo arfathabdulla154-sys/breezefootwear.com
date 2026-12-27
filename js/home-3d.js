@@ -1,4 +1,4 @@
-﻿import * as THREE from 'three';
+import * as THREE from 'three';
 
 const mobile = innerWidth < 760;
 const lowEnd = mobile || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
@@ -625,7 +625,7 @@ texLoader.load('assets/logo-footwear-fancy.jpg', (tex) => {
   shoeLogoMat.map = tex; shoeLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
 // Fast, smooth champagne-gold intro completion (zero lag, instant Skip!)
-setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 650);
+setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 2400);
 
 // ---------- Camera Choreography ----------
 const scrollShots = [
