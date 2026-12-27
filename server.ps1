@@ -1,4 +1,4 @@
-param([int]$Port = 8080)
+﻿param([int]$Port = 8080)
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $listener = New-Object System.Net.HttpListener
@@ -71,9 +71,11 @@ try {
     $fs = [IO.File]::OpenRead($fullPath)
     try {
       $fs.CopyTo($ctx.Response.OutputStream)
+    } catch {
+      # Client aborted connection (e.g. tab closed or navigated away) — ignore safely
     } finally {
       $fs.Close()
-      $ctx.Response.Close()
+      try { $ctx.Response.Close() } catch {}
     }
   }
 } finally {
