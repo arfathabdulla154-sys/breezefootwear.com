@@ -722,7 +722,8 @@ if (location.hash === '#craft') { setProgress(100); loader && loader.classList.a
 else if (location.hash === '#footwear') { setProgress(100); loader && loader.classList.add('done'); switchHomeView('footwear', true); }
 else if (location.hash === '#skip') { setProgress(100); loader && loader.classList.add('done'); }
 
-const heroSection = document.querySelector('.hero-3d');
+const stage3d = document.querySelector('.hero-stage-3d');
+const heroSection = stage3d || document.querySelector('.hero-3d');
 let isHeroVisible = true;
 let isTabVisible = !document.hidden;
 let needsStaticRender = true;
@@ -732,7 +733,16 @@ function resize() {
   const w = heroSection ? heroSection.clientWidth : innerWidth;
   const h = heroSection ? heroSection.clientHeight : innerHeight;
   renderer.setSize(w, h, false);
-  camera.aspect = w / h; camera.fov = camera.aspect < 0.85 ? 60 : 46; camera.updateProjectionMatrix();
+  camera.aspect = w / h;
+  camera.fov = innerWidth <= 1060 ? (camera.aspect < 1.15 ? 58 : 50) : 46;
+  camera.updateProjectionMatrix();
+  if (innerWidth <= 1060) {
+    scrollShots[0][0].set(0, 2.05, camera.aspect < 1.15 ? 16.5 : 14.0);
+    scrollShots[0][1].set(0, 1.72, 0);
+  } else {
+    scrollShots[0][0].set(-0.6, 2.35, 13.6);
+    scrollShots[0][1].set(-2.6, 1.65, 0);
+  }
   needsStaticRender = true;
 }
 let resizeRaf = 0;

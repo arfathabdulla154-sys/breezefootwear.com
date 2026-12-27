@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BREEZE — Craft House &amp; Footwear Fancy | Kasaragod, Kerala (breezefootwear.com)</title>
-  <meta name="description" content="Official website for BREEZE Craft House and BREEZE Footwear Fancy in Melparamba, Kalanad, Kasaragod, Kerala. Explore our interactive 3D building, stationery, gifts, craft supplies, and men's and women's footwear.">
-  <meta name="keywords" content="BREEZE Craft House, BREEZE Footwear Fancy, Craft shop in Kasaragod, Stationery shop in Kasaragod, Gift shop in Kasaragod, Footwear shop in Kasaragod, Melparamba, Kalanad">
+  <meta name="description" content="Official website for BREEZE Craft House and BREEZE Footwear Fancy in Melparamba, Kalanad, Kasaragod, Kerala. Your trusted online and offline gift hamper, stationery, craft supplies, bouquet, and footwear shop in Kasaragod.">
+  <meta name="keywords" content="BREEZE Craft House, BREEZE Footwear Fancy, Best gift shop in Kasaragod, Gift hamper maker Kasaragod, Stationery shop in Kasaragod, Craft supplies Kerala, Online and offline gift shop Kasaragod, Melparamba, Kalanad, Footwear shop in Kasaragod">
   <link rel="canonical" href="https://breezefootwear.com/">
   <meta property="og:title" content="BREEZE — Craft House &amp; Footwear Fancy, Kasaragod">
   <meta property="og:description" content="One connected brand experience with two independent retail divisions under one roof in Melparamba, Kasaragod.">
@@ -44,6 +44,31 @@
         "telephone": "+91 80867 90086",
         "email": "breezefootwearfancy@gmail.com",
         "sameAs": ["https://www.instagram.com/breeze.vlogss/"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is BREEZE Craft House located in Kasaragod?",
+            "acceptedAnswer": { "@type": "Answer", "text": "BREEZE Craft House is located at Anar Complex, Near Bazar, P.O. Kalanad, Melparamba, Kasaragod 671317, Kerala, India." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I order gift hampers, stationery, and bouquets online from BREEZE?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can browse collections on breezefootwear.com and place enquiries or custom gift hamper orders directly via WhatsApp at +91 62826 18280 (Craft House) or +91 80867 90086 (Footwear Fancy), or visit our Melparamba store in person." }
+          },
+          {
+            "@type": "Question",
+            "name": "What items are available at BREEZE Craft House?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Stationery essentials, school supplies, art and craft materials, decorative flower bouquets, baby cradle gift boxes, window gift bags, long-handle mini bags, clear zipper storage pouches, display cake boxes, and curated gift items." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does BREEZE Footwear Fancy sell?",
+            "acceptedAnswer": { "@type": "Answer", "text": "BREEZE Footwear Fancy offers men's footwear, women's footwear, fancy sandals, heels, flats, and casual daily styles for shoppers across Kasaragod." }
+          }
+        ]
       }
     ]
   }
@@ -97,16 +122,24 @@
   </header>
 
   <main>
-    <!-- INTEGRATED CINEMATIC 3D BUILDING EXPERIENCE (MAIN HOMEPAGE ONLY â€” NO SEPARATE 3D VIEW PAGES) -->
+    <!-- INTEGRATED CINEMATIC 3D BUILDING EXPERIENCE (MAIN HOMEPAGE ONLY — NO SEPARATE 3D VIEW PAGES) -->
     <section class="hero-3d" aria-label="Interactive 3D architectural presentation of the BREEZE commercial building">
-      <canvas id="scene" aria-label="BREEZE Craft House and BREEZE Footwear Fancy 3D building"></canvas>
+      <div class="hero-stage-3d">
+        <canvas id="scene" aria-label="BREEZE Craft House and BREEZE Footwear Fancy 3D building"></canvas>
+        <!-- Integrated 3D switcher stays directly inside the 3D window -->
+        <div class="home-3d-controls" role="group" aria-label="3D Building Controls">
+          <button type="button" class="h3d-btn active" data-home-view="overview">Building</button>
+          <button type="button" class="h3d-btn" data-home-view="craft">Craft House</button>
+          <button type="button" class="h3d-btn" data-home-view="footwear">Footwear</button>
+        </div>
+      </div>
       <div class="hero-frame-glow" aria-hidden="true"></div>
 
       <div class="hero-overlay">
         <div class="hero-overlay-card">
           <span class="eyebrow">Melparamba · Kalanad · Kasaragod, Kerala</span>
           <h1>Step Into <em>Breeze</em></h1>
-          <p>One luxury retail destination with two independent worlds side by side—<strong>BREEZE Craft House</strong> and <strong>BREEZE Footwear Fancy</strong>.</p>
+          <p>Online and offline retail destination in Kasaragod with two independent worlds side by side—<strong>BREEZE Craft House</strong> and <strong>BREEZE Footwear Fancy</strong>.</p>
           <div class="hero-cta-row">
             <a class="btn btn-gold" href="/craft-house/">Explore Craft House</a>
             <a class="btn btn-outline" href="/footwear/">Explore Footwear</a>
@@ -117,13 +150,6 @@
       <a href="#divisions" class="scroll-emblem" aria-label="Scroll to explore both businesses">
         <span>Scroll<br>to<br>Explore</span>
       </a>
-
-      <!-- Integrated 3D switcher stays directly inside the homepage -->
-      <div class="home-3d-controls" role="group" aria-label="3D Building Controls">
-        <button type="button" class="h3d-btn active" data-home-view="overview">Building</button>
-        <button type="button" class="h3d-btn" data-home-view="craft">Craft House</button>
-        <button type="button" class="h3d-btn" data-home-view="footwear">Footwear</button>
-      </div>
     </section>
 
     <!-- FANNED ARC OF TILTED LUXURY SHOWCASE CARDS (inspired by your reference video!) -->
@@ -194,6 +220,126 @@
       </div>
     </section>
 
+    <!-- CURATED HAMPER, GIFT & STATIONERY SHOWCASE (Kasaragod Online & Offline) -->
+    <section id="hamper-stationery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kasaragod's Online &amp; Offline Gift &amp; Stationery Destination</span>
+          <h2>Gift Hampers, <em>Stationery</em> &amp; Craft Ready to Order</h2>
+          <p>Walk into BREEZE Craft House at Anar Complex, Melparamba, or order directly on WhatsApp for custom gift hampers, celebration boxes, bouquets, and everyday stationery across Kasaragod, Kerala.</p>
+        </div>
+        <div class="grid-3">
+          <article class="luxe-card">
+            <div class="product-thumb" style="background:#FFFFFF"><img loading="lazy" decoding="async" src="/assets/cutout-gift-bags.jpg" alt="Window gift bags for custom hampers in Kasaragod" style="object-fit:contain;mix-blend-mode:multiply;padding:8px"></div>
+            <span class="eyebrow">Hamper Packaging · Custom Ready</span>
+            <h3 style="font-size:1.55rem;margin-bottom:8px">Gift Bags &amp; <em>Display Boxes</em></h3>
+            <p>Window gift bags, clear cake and flower display boxes, and long-handle mini gift bags for birthdays, weddings, and festive hampers in Kasaragod.</p>
+            <div class="hero-cta-row" style="margin-top:16px"><a class="btn btn-outline" href="/craft-house/products/">View Packaging</a></div>
+          </article>
+          <article class="luxe-card">
+            <div class="product-thumb" style="background:#FFFFFF"><img loading="lazy" decoding="async" src="/assets/cutout-bellavita.jpg" alt="Gift perfume miniatures and stationery essentials in Kasaragod" style="object-fit:contain;mix-blend-mode:multiply;padding:8px"></div>
+            <span class="eyebrow">Gifting &amp; School Essentials</span>
+            <h3 style="font-size:1.55rem;margin-bottom:8px">Stationery &amp; <em>Curated Gifts</em></h3>
+            <p>From daily pens, clear zipper storage pouches, and school supplies to miniature perfumes and creative accessories—stocked for students, families, and gifting.</p>
+            <div class="hero-cta-row" style="margin-top:16px"><a class="btn btn-outline" href="/craft-house/products/">Browse Catalogue</a></div>
+          </article>
+          <article class="luxe-card">
+            <div class="product-thumb" style="background:#FFFFFF"><img loading="lazy" decoding="async" src="/assets/cutout-cradle-box.jpg" alt="Baby celebration cradle favour boxes in Melparamba Kasaragod" style="object-fit:contain;mix-blend-mode:multiply;padding:8px"></div>
+            <span class="eyebrow">Baby Showers &amp; Return Gifts</span>
+            <h3 style="font-size:1.55rem;margin-bottom:8px">Celebration <em>Cradle Boxes</em></h3>
+            <p>Thoughtful striped baby celebration favour boxes and custom-wrapped rose &amp; lily bouquets prepared carefully for every milestone in Kalanad &amp; Melparamba.</p>
+            <div class="hero-cta-row" style="margin-top:16px"><a class="btn btn-outline" href="/craft-house/bouquets/">Explore Bouquets</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY KASARAGOD CHOOSES BREEZE: ONLINE + OFFLINE GUIDE -->
+    <section class="section section-white" aria-label="Online and offline shopping in Kasaragod, Kerala">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Melparamba · Kalanad · Kasaragod · Kerala, India</span>
+          <h2>Seamless <em>Online &amp; Offline</em> Shopping</h2>
+          <p>Whether you prefer browsing shelves in person or reserving a hamper and footwear size over WhatsApp before you pick up, BREEZE connects both worlds cleanly.</p>
+        </div>
+
+        <div class="seo-pillars">
+          <div class="seo-pillar">
+            <span>01</span>
+            <h3>In-Store Showroom</h3>
+            <p>Visit Anar Complex, Near Bazar, P.O. Kalanad, Melparamba, Kasaragod 671317 to see colours, textures, bouquets, and footwear fit firsthand.</p>
+          </div>
+          <div class="seo-pillar">
+            <span>02</span>
+            <h3>Fast WhatsApp Ordering</h3>
+            <p>Message BREEZE Craft House or BREEZE Footwear Fancy directly to check live stock, confirm colours or sizes, and prepare your order quickly.</p>
+          </div>
+          <div class="seo-pillar">
+            <span>03</span>
+            <h3>Custom Hamper Making</h3>
+            <p>Combine gift boxes, bags, ribbons, bouquets, perfumes, and stationery essentials into a custom-packed gift hamper ready for any occasion.</p>
+          </div>
+          <div class="seo-pillar">
+            <span>04</span>
+            <h3>One Address, Two Stores</h3>
+            <p>Pick up stationery, art &amp; craft supplies, decorative flowers, and men's and women's footwear together at one convenient Kasaragod location.</p>
+          </div>
+        </div>
+
+        <div class="seo-editorial-grid">
+          <article class="luxe-card">
+            <span class="eyebrow">Local Retail Guide · Kasaragod</span>
+            <h3 style="font-size:1.85rem;margin-bottom:10px">Hamper, Gift &amp; <em>Stationery</em> Seller in Kasaragod</h3>
+            <p>Serving families, schools, creators, and event hosts across <strong>Melparamba</strong>, <strong>Kalanad</strong>, <strong>Kasaragod town</strong>, and nearby areas of northern Kerala, BREEZE Craft House specializes in practical everyday stationery alongside ready-to-gift hampers, decorative flower bouquets, baby cradle boxes, display boxes, and event packaging.</p>
+            <p style="margin-top:10px">Right next door, <strong>BREEZE Footwear Fancy</strong> brings together men's footwear, women's footwear, fancy sandals, heels, flats, and casual pairs for daily wear and festive celebrations.</p>
+          </article>
+
+          <article class="luxe-card">
+            <span class="eyebrow">How Online Enquiry Works</span>
+            <h3 style="font-size:1.85rem;margin-bottom:12px">Order Ready in <em>3 Simple Steps</em></h3>
+            <ol class="seo-steps">
+              <li><strong>Browse Online:</strong> Explore Craft House products, Bouquets, or Footwear Fancy collections on <em>breezefootwear.com</em>.</li>
+              <li><strong>Send a WhatsApp Message:</strong> Tap any enquiry button to share the item name, colour, hamper idea, or shoe size.</li>
+              <li><strong>Confirm &amp; Collect:</strong> We confirm live availability and pack your hamper, bouquet, stationery, or footwear ready for pickup.</li>
+            </ol>
+            <div class="hero-cta-row" style="margin-top:18px">
+              <button type="button" class="btn btn-gold" data-wa="916282618280" data-wa-msg="Hi BREEZE Craft House, I'd like to order a custom gift hamper / stationery items.">Order on WhatsApp</button>
+              <a class="btn btn-outline" href="/craft-house/contact/">Store Directions</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS (Matches FAQPage Schema) -->
+    <section id="faq" class="section" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Answers</span>
+          <h2>Frequently Asked <em>Questions</em></h2>
+          <p>Helpful details for visiting or ordering online from BREEZE in Kasaragod, Kerala.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Where is BREEZE Craft House located in Kasaragod?</summary>
+            <p>BREEZE Craft House is located at Anar Complex, Near Bazar, P.O. Kalanad, Melparamba, Kasaragod 671317, Kerala, India. Call +91 62826 18280 or +91 70343 60086 for directions and live stock checks.</p>
+          </details>
+          <details>
+            <summary>Can I order gift hampers, stationery, and bouquets online from BREEZE?</summary>
+            <p>Yes. Browse products and bouquet colours online on breezefootwear.com and tap WhatsApp Enquiry to confirm availability, customise a gift hamper, or request your items ahead of store pickup.</p>
+          </details>
+          <details>
+            <summary>What products are stocked at BREEZE Craft House?</summary>
+            <p>Stationery essentials, school supplies, art and craft supplies, decorative flower bouquets, baby cradle gift boxes, window gift bags, long-handle mini bags, clear zipper storage cases, display cake boxes, perfumes, and creative accessories.</p>
+          </details>
+          <details>
+            <summary>How do I enquire about BREEZE Footwear Fancy?</summary>
+            <p>Visit the Footwear section to browse categories for men and women (fancy sandals, heels, flats, and casual wear), or contact +91 80867 90086 / breezefootwearfancy@gmail.com / @breeze.vlogss on Instagram.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Local SEO Brand Overview -->
     <section class="section">
       <div class="container">
@@ -201,7 +347,7 @@
           <div style="max-width:42rem">
             <span class="eyebrow">Melparamba · Kalanad · Kasaragod, Kerala</span>
             <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:10px">Your Connected <span class="script-accent">Breeze</span> Retail Experience</h2>
-            <p style="color:var(--ink-mid)">Looking for a trusted craft shop, stationery shop, gift shop, or footwear shop in Kasaragod? Both BREEZE divisions welcome families, students, and visitors in Melparamba and via direct phone, email, and Instagram enquiry.</p>
+            <p style="color:var(--ink-mid)">Looking for a trusted craft shop, stationery shop, gift hamper seller, or footwear shop in Kasaragod? Both BREEZE divisions welcome families, students, and visitors in Melparamba and via direct phone, email, and Instagram enquiry.</p>
           </div>
           <div class="hero-cta-row">
             <a class="btn btn-gold" href="/contact/">Contact Us</a>
@@ -244,10 +390,30 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
       }
     }
+  </script>
+  <script>
+    // Failsafe: never leave a visitor stuck on the loader if a network blocks WebGL/CDN
+    (function () {
+      var l = document.getElementById('breeze-loader');
+      var skip = document.getElementById('loader-skip');
+      var bar = document.getElementById('loader-bar');
+      var pct = document.getElementById('loader-pct');
+      var finish = function () {
+        if (bar) bar.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        if (l) l.classList.add('done');
+      };
+      if (skip) skip.addEventListener('click', finish);
+      if (location.hash === '#skip' || location.hash === '#craft' || location.hash === '#footwear') {
+        finish();
+      } else {
+        setTimeout(finish, 4800);
+      }
+    })();
   </script>
   <script type="module" src="/js/home-3d.js"></script>
   <script src="/js/brand.js"></script>

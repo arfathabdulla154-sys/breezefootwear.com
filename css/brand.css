@@ -243,12 +243,14 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   100% { transform: translateX(110%); }
 }
 
-/* Razor-sharp thin gold vertical edge on the curtain left side */
+/* Hidden during launch to prevent static gold edge stripe on mobile */
 .cine-edge {
-  position: absolute; top: 0; left: 0; bottom: 0; width: 3px; pointer-events: none; z-index: 11;
-  background: linear-gradient(180deg, #C9A23C 0%, #FFF6D6 50%, #C9A23C 100%);
-  opacity: 1;
+  position: absolute; top: 0; left: 0; bottom: 0; width: 2px; pointer-events: none; z-index: 11;
+  background: linear-gradient(180deg, transparent 0%, #DFC06E 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
+#breeze-loader.done .cine-edge { opacity: 0.75; }
 
 /* Remove hazy sweeps, blobs, and round orbital rings */
 .cine-sweep, .cine-spotlight, .gold-halo, .gold-ring-thin, .gold-ring-outer { display: none; }
@@ -424,6 +426,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   position: relative; min-height: 100vh; min-height: 100svh;
   overflow: hidden; background: var(--warm-ivory);
 }
+.hero-stage-3d {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+}
 #scene {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0;
 }
@@ -590,13 +595,24 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   }
   .site-nav.open { display: flex; }
   .site-nav a { text-align: center; padding: 12px 16px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-  .hero-overlay { max-width: 100%; justify-content: flex-end; padding: calc(var(--nav-h) + 12px) 4vw 86px; }
-  .hero-overlay-card { max-width: 34rem; }
-  .hero-frame-glow {
-    background: linear-gradient(to top, rgba(233, 227, 209, 0.92) 0%, rgba(245, 240, 214, 0.45) 36%, transparent 66%);
+
+  /* Mobile stacks 3D building unobstructed on TOP, Step Into Breeze card cleanly BELOW! */
+  .hero-3d {
+    min-height: auto; padding-top: var(--nav-h);
+    display: flex; flex-direction: column; background: var(--grad-1);
   }
+  .hero-stage-3d {
+    position: relative; inset: auto; width: 100%; height: 48svh; min-height: 300px; max-height: 440px;
+    background: #080706; overflow: hidden;
+  }
+  .hero-frame-glow { display: none; }
+  .hero-overlay {
+    min-height: auto; max-width: 100%; justify-content: flex-start;
+    padding: 20px 4vw 34px;
+  }
+  .hero-overlay-card { max-width: 100%; margin-inline: auto; width: 100%; }
   .scroll-emblem { display: none; }
-  .home-3d-controls { right: 50%; transform: translateX(50%); bottom: 18px; max-width: 94vw; }
+  .home-3d-controls { right: auto; left: 50%; transform: translateX(-50%); bottom: 12px; max-width: 94vw; z-index: 5; }
 }
 
 @media (max-width: 900px) {
@@ -619,7 +635,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   .division-label { font-size: 0.62rem; letter-spacing: 0.12em; }
   .division-links { gap: 4px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .division-links a { flex-shrink: 0; font-size: 0.66rem; padding: 6px 10px; }
-  .hero-overlay { padding: calc(var(--nav-h) + 8px) 14px 74px; }
+  .hero-overlay { padding: 16px 14px 28px; }
+  .hero-stage-3d { height: 42svh; min-height: 270px; }
   .hero-overlay-card { padding: 18px 18px; border-radius: 20px; }
   .hero-overlay h1 { font-size: clamp(2rem, 10vw, 2.8rem); margin-bottom: 10px; }
   .hero-overlay p { font-size: 0.88rem; margin-bottom: 16px; }
@@ -753,6 +770,49 @@ body.page-ready .page-shell {
   .cine-sweep, .cine-flare, .cine-edge, .cine-gold-slide { display: none; }
   .cine-particles { display: none; }
   .btn::after, .bq-btn::after { display: none; }
+}
+
+/* Local SEO Pillars, Ordering Steps & FAQ Accordions */
+.seo-pillars {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 28px;
+}
+.seo-pillar {
+  background: var(--grad-gold-card); border: 1px solid var(--gold-edge);
+  border-radius: 18px; padding: 22px 20px; box-shadow: 0 10px 26px rgba(14, 13, 12, 0.06);
+}
+.seo-pillar span {
+  display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+  color: #8A6F2D; margin-bottom: 8px;
+}
+.seo-pillar h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.seo-pillar p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.6; }
+.seo-editorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.seo-steps { list-style: none; counter-reset: st; display: grid; gap: 12px; font-size: 0.92rem; color: var(--ink-mid); }
+.seo-steps li { counter-increment: st; padding-left: 34px; position: relative; line-height: 1.55; }
+.seo-steps li::before {
+  content: counter(st); position: absolute; left: 0; top: 2px;
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: #141210; color: #FAF3DA; font-size: 0.7rem; font-weight: 600;
+}
+.faq-list { display: grid; gap: 12px; max-width: 860px; margin-inline: auto; }
+.faq-list details {
+  background: var(--grad-gold-card); border: 1px solid var(--gold-edge);
+  border-radius: 16px; padding: 16px 22px; box-shadow: 0 6px 20px rgba(14, 13, 12, 0.05);
+}
+.faq-list summary {
+  cursor: pointer; list-style: none; font-family: var(--font-heading); font-size: 1.32rem;
+  font-weight: 500; color: var(--ink-deep); display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.faq-list summary::after { content: "+"; font-family: var(--font-body); font-size: 1.2rem; color: #8A6F2D; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { margin-top: 10px; font-size: 0.9rem; color: var(--ink-mid); line-height: 1.65; }
+@media (max-width: 960px) {
+  .seo-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seo-editorial-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .seo-pillars { grid-template-columns: 1fr; }
+  .faq-list summary { font-size: 1.16rem; }
 }
 
 /* === PERFORMANCE OPTIMIZATIONS (zero visual change) === */
