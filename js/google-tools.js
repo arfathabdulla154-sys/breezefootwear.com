@@ -1,9 +1,9 @@
 // BREEZE Google Marketing & SEO Hub (breezefootwear.com)
 // Paste your real IDs below — leaves zero external network overhead until configured.
 window.BREEZE_GOOGLE_CONFIG = {
-  ga4Id: '',      // Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX'
-  gtmId: '',      // Google Tag Manager Container ID, e.g. 'GTM-XXXXXXX'
-  adsId: '',      // Google Ads Conversion ID, e.g. 'AW-XXXXXXXXX'
+  ga4Id: '',              // Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX'
+  gtmId: 'GTM-WDKN5BFT',  // Google Tag Manager Container ID
+  adsId: '',              // Google Ads Conversion ID, e.g. 'AW-XXXXXXXXX'
 };
 
 (function () {
