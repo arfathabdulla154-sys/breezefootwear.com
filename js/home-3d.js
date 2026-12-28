@@ -673,6 +673,14 @@ const FREE_PRESETS = {
   footwear: { pos: [1.8, 1.48, -1.7], yaw: -0.1, pitch: 0.02, label: 'Free Look Â· Breeze Footwear & Fancy (Drag 360Â°)' },
 };
 
+let isHeroVisible = true;
+let isTabVisible = !document.hidden;
+let needsStaticRender = true;
+let didFirstRender = false;
+let mobileAnimUntil = 0;
+let lastMobileDraw = 0;
+let activeCamTween = null;
+
 const dockBtns = document.querySelectorAll('[data-home-view]');
 const setDock = (z) => dockBtns.forEach((b) => b.classList.toggle('active', b.dataset.homeView === z));
 
@@ -725,17 +733,11 @@ canvas.addEventListener('pointercancel', () => { freeCam.dragging = false; });
 
 if (location.hash === '#craft') { setProgress(100); loader && loader.classList.add('done'); switchHomeView('craft', true); }
 else if (location.hash === '#footwear') { setProgress(100); loader && loader.classList.add('done'); switchHomeView('footwear', true); }
+else if (window.__BREEZE_INITIAL_VIEW && window.__BREEZE_INITIAL_VIEW !== 'overview') { setProgress(100); loader && loader.classList.add('done'); switchHomeView(window.__BREEZE_INITIAL_VIEW, false); }
 else if (location.hash === '#skip') { setProgress(100); loader && loader.classList.add('done'); }
 
 const stage3d = document.querySelector('.hero-stage-3d');
 const heroSection = stage3d || document.querySelector('.hero-3d');
-let isHeroVisible = true;
-let isTabVisible = !document.hidden;
-let needsStaticRender = true;
-let didFirstRender = false;
-let mobileAnimUntil = 0;
-let lastMobileDraw = 0;
-let activeCamTween = null;
 
 function resize() {
   const w = heroSection ? heroSection.clientWidth : innerWidth;
@@ -840,4 +842,5 @@ renderer.setAnimationLoop((ms) => {
     d.group.rotation.y = d.dir * d.open * 1.15;
   });
   renderer.render(scene, camera);
+  if (stage3d && !stage3d.classList.contains('stage-live')) stage3d.classList.add('stage-live');
 });

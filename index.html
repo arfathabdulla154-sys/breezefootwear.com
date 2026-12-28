@@ -17,6 +17,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="/assets/opt/logo-breeze-main.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/opt/hero-3d-mobile.jpg" media="(max-width: 1060px)" fetchpriority="high">
   <link rel="stylesheet" href="/css/brand.css">
   <meta name="google-site-verification" content="x8bJdQ917973r7JBcBQugSKcAvv_xkA2pgKMV15wKN8">
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDKN5BFT"></script>
@@ -133,6 +134,7 @@
     <!-- INTEGRATED CINEMATIC 3D BUILDING EXPERIENCE (MAIN HOMEPAGE ONLY — NO SEPARATE 3D VIEW PAGES) -->
     <section class="hero-3d" aria-label="Interactive 3D architectural presentation of the BREEZE commercial building">
       <div class="hero-stage-3d">
+        <img class="hero-poster" src="/assets/opt/hero-3d-mobile.jpg" width="520" height="380" fetchpriority="high" alt="BREEZE Craft House and BREEZE Footwear Fancy 3D building in Melparamba, Kasaragod">
         <canvas id="scene" aria-label="BREEZE Craft House and BREEZE Footwear Fancy 3D building"></canvas>
         <!-- Integrated 3D switcher stays directly inside the 3D window -->
         <div class="home-3d-controls" role="group" aria-label="3D Building Controls">
@@ -404,12 +406,13 @@
     }
   </script>
   <script>
-    // Failsafe: never leave a visitor stuck on the loader if a network blocks WebGL/CDN
+    // Ultra-fast launch (0 ms blocking!) + smart lazy Three.js boot (instant interactive on desktop, on-demand on mobile!)
     (function () {
       var l = document.getElementById('breeze-loader');
       var skip = document.getElementById('loader-skip');
       var bar = document.getElementById('loader-bar');
       var pct = document.getElementById('loader-pct');
+      var isMobile = window.innerWidth <= 1060;
       var finish = function () {
         if (bar) bar.style.width = '100%';
         if (pct) pct.textContent = '100%';
@@ -419,11 +422,36 @@
       if (location.hash === '#skip' || location.hash === '#craft' || location.hash === '#footwear') {
         finish();
       } else {
-        setTimeout(finish, 4800);
+        setTimeout(finish, isMobile ? 650 : 1200);
+      }
+
+      var started = false;
+      function load3D(targetView) {
+        if (targetView) window.__BREEZE_INITIAL_VIEW = targetView;
+        if (started) return;
+        started = true;
+        import('/js/home-3d.js').catch(function () { finish(); });
+      }
+      if (!isMobile || location.hash === '#craft' || location.hash === '#footwear') {
+        if (window.requestIdleCallback) {
+          requestIdleCallback(function () { load3D(); }, { timeout: 600 });
+        } else {
+          setTimeout(load3D, 120);
+        }
+      } else {
+        var stage = document.querySelector('.hero-stage-3d');
+        var btns = document.querySelectorAll('[data-home-view]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+            load3D(b.getAttribute('data-home-view'));
+          }, { once: true });
+        });
+        if (stage) stage.addEventListener('pointerdown', function () { load3D(); }, { once: true, passive: true });
+        window.addEventListener('scroll', function () { load3D(); }, { once: true, passive: true });
       }
     })();
   </script>
-  <script type="module" src="/js/home-3d.js"></script>
   <script src="/js/google-tools.js" defer></script>
   <script src="/js/brand.js" defer></script>
 </body>
