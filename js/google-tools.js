@@ -19,8 +19,8 @@ window.BREEZE_GOOGLE_CONFIG = {
     document.head.appendChild(s);
   }
 
-  // Google Tag Manager (GTM)
-  if (cfg.gtmId && /^GTM-[A-Z0-9]+$/i.test(cfg.gtmId)) {
+  // Google Tag Manager (GTM) — avoid double-loading if already embedded in <head>
+  if (cfg.gtmId && /^GTM-[A-Z0-9]+$/i.test(cfg.gtmId) && !document.querySelector('script[src*="gtm.js?id=' + cfg.gtmId + '"]')) {
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     loadScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.gtmId));
   }
