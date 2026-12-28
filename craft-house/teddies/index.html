@@ -632,8 +632,9 @@
     let cachedMaxX = 0;
     let cachedVw = 0;
     let cachedCenters = [];
-    let dragRaf = 0;
-    let pendingRailX = 0;
+    let targetRailX = 0;
+    let slideRaf = 0;
+    let lastDotIdx = -1;
 
     function measureRail() {
       cachedVw = viewport.clientWidth;
@@ -641,33 +642,47 @@
       cachedCenters = niches.map((el) => el.offsetLeft + el.offsetWidth / 2);
     }
 
-    function setRailX(x, animate = true) {
-      if (!cachedVw) measureRail();
-      railX = Math.max(0, Math.min(cachedMaxX, x));
-      rail.style.transition = animate && !reduce ? 'transform 0.56s cubic-bezier(.22,1,.36,1)' : 'none';
-      rail.style.transform = `translate3d(${-railX}px, 0, 0)`;
+    function applyRailTransform() {
+      rail.style.transition = 'none';
+      rail.style.transform = `translate3d(${(-railX).toFixed(2)}px, 0, 0)`;
       arrowPrev.disabled = railX <= 2;
       arrowNext.disabled = railX >= cachedMaxX - 2;
-      updateDots();
-    }
-
-    function scheduleRailX(x) {
-      pendingRailX = x;
-      if (dragRaf) return;
-      dragRaf = requestAnimationFrame(() => {
-        dragRaf = 0;
-        setRailX(pendingRailX, false);
-      });
-    }
-
-    function updateDots() {
       const centerX = railX + cachedVw / 2;
       let best = 0, bestDist = Infinity;
       for (let i = 0; i < cachedCenters.length; i++) {
         const d = Math.abs(cachedCenters[i] - centerX);
         if (d < bestDist) { bestDist = d; best = i; }
       }
-      dots.forEach((d, i) => d.classList.toggle('on', i === best));
+      if (best !== lastDotIdx) {
+        lastDotIdx = best;
+        dots.forEach((d, i) => d.classList.toggle('on', i === best));
+      }
+    }
+
+    // Silky momentum / inertia glide loop (stops automatically at rest -> zero idle CPU!)
+    function runSlideLoop() {
+      const diff = targetRailX - railX;
+      if (reduce || Math.abs(diff) < 0.35) {
+        railX = targetRailX;
+        applyRailTransform();
+        slideRaf = 0;
+        return;
+      }
+      railX += diff * (dragging ? 0.28 : 0.115);
+      applyRailTransform();
+      slideRaf = requestAnimationFrame(runSlideLoop);
+    }
+
+    function setRailX(x, animate = true) {
+      if (!cachedVw) measureRail();
+      targetRailX = Math.max(0, Math.min(cachedMaxX, x));
+      if (!animate || reduce) {
+        if (slideRaf) { cancelAnimationFrame(slideRaf); slideRaf = 0; }
+        railX = targetRailX;
+        applyRailTransform();
+        return;
+      }
+      if (!slideRaf) slideRaf = requestAnimationFrame(runSlideLoop);
     }
 
     function centerOnShelf(i, animate = true) {
@@ -680,36 +695,48 @@
 
     function scrollByStep(dir) {
       const stepPx = Math.max(260, (cachedVw || viewport.clientWidth) * 0.62);
-      setRailX(railX + dir * stepPx, true);
+      setRailX(targetRailX + dir * stepPx, true);
     }
 
     arrowPrev.addEventListener('click', () => scrollByStep(-1));
     arrowNext.addEventListener('click', () => scrollByStep(1));
 
-    // Silky rAF-throttled horizontal drag / wheel glide
+    // Silky velocity-based inertia drag & wheel glide
     let dragging = false, dragStartX = 0, dragStartRail = 0, dragMoved = false;
+    let lastDragX = 0, lastDragT = 0, dragVel = 0;
     viewport.addEventListener('pointerdown', (e) => {
       if (state !== 'shelf') return;
       measureRail();
-      dragging = true; dragMoved = false;
-      dragStartX = e.clientX; dragStartRail = railX;
+      dragging = true; dragMoved = false; dragVel = 0;
+      dragStartX = lastDragX = e.clientX;
+      lastDragT = performance.now();
+      dragStartRail = targetRailX;
     }, { passive: true });
     addEventListener('pointermove', (e) => {
       if (!dragging) return;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastDragT);
+      dragVel = (lastDragX - e.clientX) / dt; // px/ms
+      lastDragX = e.clientX; lastDragT = now;
       const dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 6) dragMoved = true;
-      scheduleRailX(dragStartRail - dx);
+      setRailX(dragStartRail - dx, true);
     }, { passive: true });
     addEventListener('pointerup', () => {
       if (!dragging) return;
       dragging = false;
+      // Add smooth momentum throw when releasing a swipe!
+      if (Math.abs(dragVel) > 0.12) {
+        setRailX(targetRailX + dragVel * 220, true);
+      }
       setTimeout(() => { dragMoved = false; }, 30);
     }, { passive: true });
     viewport.addEventListener('wheel', (e) => {
       if (state !== 'shelf') return;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) > 0) {
         e.preventDefault();
-        scheduleRailX(railX + e.deltaY * 1.1);
+        setRailX(targetRailX + delta * 1.15, true);
       }
     }, { passive: false });
 
@@ -756,6 +783,7 @@
 
     async function openNiche(i) {
       if (state !== 'shelf') return;
+      if (slideRaf) { cancelAnimationFrame(slideRaf); slideRaf = 0; targetRailX = railX; applyRailTransform(); }
       state = 'busy'; cur = i;
       const toT = computeCameraTransform(i);
       niches.forEach((n, idx) => n.classList.toggle('active', idx === i));
