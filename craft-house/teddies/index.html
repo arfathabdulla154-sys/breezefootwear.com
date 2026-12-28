@@ -147,7 +147,7 @@
       position: absolute; left: 0; right: 0;
       top: calc(50% - var(--niche-h) / 2 - 68px);
       height: calc(var(--niche-h) + 120px);
-      overflow: hidden;
+      overflow: visible;
       display: flex; align-items: flex-start;
       touch-action: pan-x;
     }
@@ -753,9 +753,6 @@
 
     function computeCameraTransform(i) {
       const el = niches[i];
-      const r = el.getBoundingClientRect();
-      const camR = camera.getBoundingClientRect();
-      // Undo current transform if any by measuring offset positions relative to viewport center
       const isPhone = phoneMQ.matches;
       const W = innerWidth, H = innerHeight;
       const vpTop = viewport.offsetTop;
@@ -781,6 +778,7 @@
       return camAnim.finished.catch(() => {});
     }
 
+    // Exact plush-shelf cinema timings: zoom-in 1.15s, dolly-pan 1.05s, zoom-out 1.0s (pure GPU compositor!)
     async function openNiche(i) {
       if (state !== 'shelf') return;
       if (slideRaf) { cancelAnimationFrame(slideRaf); slideRaf = 0; targetRailX = railX; applyRailTransform(); }
@@ -789,7 +787,7 @@
       niches.forEach((n, idx) => n.classList.toggle('active', idx === i));
       fillPanel(i);
       document.body.classList.add('zoomed');
-      await animateCam(IDENT, toT, 620, 'cubic-bezier(.55,0,.22,1)');
+      await animateCam(IDENT, toT, 1150, 'cubic-bezier(.55,0,.22,1)');
       panel.classList.add('on');
       state = 'detail';
     }
@@ -800,7 +798,7 @@
       panel.classList.remove('on');
       const fromT = computeCameraTransform(cur);
       document.body.classList.remove('zoomed');
-      await animateCam(fromT, IDENT, 540, 'cubic-bezier(.5,0,.3,1)');
+      await animateCam(fromT, IDENT, 1000, 'cubic-bezier(.5,0,.3,1)');
       if (camAnim) camAnim.cancel();
       camera.style.transform = '';
       niches.forEach((n) => n.classList.remove('active'));
@@ -813,11 +811,10 @@
       const prevT = computeCameraTransform(cur);
       panel.classList.remove('on');
       cur = (cur + dir + ITEMS.length) % ITEMS.length;
-      centerOnShelf(cur, false);
       const nextT = computeCameraTransform(cur);
       niches.forEach((n, idx) => n.classList.toggle('active', idx === cur));
       fillPanel(cur);
-      await animateCam(prevT, nextT, 520, 'cubic-bezier(.55,0,.22,1)');
+      await animateCam(prevT, nextT, 1050, 'cubic-bezier(.55,0,.22,1)');
       panel.classList.add('on');
       state = 'detail';
     }
