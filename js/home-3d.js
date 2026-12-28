@@ -8,7 +8,9 @@ const loaderBar = document.getElementById('loader-bar');
 const loaderPct = document.getElementById('loader-pct');
 const loader = document.getElementById('breeze-loader');
 const setProgress = (p) => {
-  const pct = Math.min(100, Math.round(p));
+  if (!loader || loader.classList.contains('done')) return;
+  const cur = parseInt((loaderPct && loaderPct.textContent) || '0', 10) || 0;
+  const pct = Math.max(cur, Math.min(100, Math.round(p)));
   if (loaderBar) loaderBar.style.width = `${pct}%`;
   if (loaderPct) loaderPct.textContent = `${pct}%`;
 };
@@ -19,7 +21,7 @@ if (skipBtn) skipBtn.addEventListener('click', () => { setProgress(100); loader 
 // ---------- WebGL Renderer (High-DPI / 4K-Ready) ----------
 const renderer = new THREE.WebGLRenderer({
   canvas, antialias: !lowEnd, powerPreference: 'high-performance' });
-renderer.setPixelRatio(lowEnd ? 1 : Math.min(devicePixelRatio || 1, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = !lowEnd;
 renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.needsUpdate = true;
@@ -625,8 +627,8 @@ texLoader.load('assets/opt/logo-footwear-fancy.jpg', (tex) => {
   }
   shoeLogoMat.map = tex; shoeLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
-// Fast, smooth champagne-gold intro completion (zero lag, instant Skip!)
-setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); needsStaticRender = true; }, 2900);
+// Loader timing is smoothly driven by index.html (0% -> 100% + gold slide wipe); keep scene refreshed once ready
+setTimeout(() => { needsStaticRender = true; }, 1800);
 
 // ---------- Camera Choreography ----------
 const scrollShots = [
@@ -806,9 +808,7 @@ renderer.setAnimationLoop((ms) => {
   const dt = Math.min(0.05, (ms - lastMs) / 1000); lastMs = ms;
   const t = prefersReduced ? 0 : ms * 0.001;
   fan.rotation.y = t * 4.5; orangeBlades.rotation.z = t * 5.2; glassesSpinner.rotation.y = t * 0.42;
-  if (!lowEnd) {
-    stringBulbs.forEach((b) => { b.mat.emissiveIntensity = 1.15 + Math.sin(t * 2.3 + b.phase) * 0.4; });
-  }
+  stringBulbs.forEach((b) => { b.mat.emissiveIntensity = 1.15 + Math.sin(t * 2.3 + b.phase) * 0.4; });
 
   if (mode === 'tour') {
     const path = CINEMATIC_PATHS[activeZone];

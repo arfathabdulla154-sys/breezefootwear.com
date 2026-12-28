@@ -236,7 +236,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 #breeze-loader.done .cine-gold-slide {
   opacity: 1;
-  animation: goldSlideCleanLTR 0.62s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: goldSlideCleanLTR 0.92s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 @keyframes goldSlideCleanLTR {
   0% { transform: translateX(-110%); }
