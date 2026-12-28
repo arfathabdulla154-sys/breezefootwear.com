@@ -369,9 +369,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   background: linear-gradient(135deg, #FFF6D6 0%, #DFB954 45%, #F5E2A0 100%);
   border: 1px solid #FFF6D6;
   box-shadow: none;
-  opacity: 0;
-  transform: scale(0.42);
-  animation: goldLogoZoomIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+  opacity: 1;
+  transform: scale(0.66);
+  animation: goldLogoZoomIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .gold-logo-3d {
@@ -379,9 +379,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   background: #FFFFFF;
 }
 @keyframes goldLogoZoomIn {
-  0% { opacity: 0; transform: scale(0.42); }
-  30% { opacity: 1; }
-  100% { opacity: 1; transform: scale(1); }
+  0% { transform: scale(0.66); }
+  100% { transform: scale(1); }
 }
 
 /* Razor-sharp solid champagne-ivory wordmark — subtle zoom settle */
@@ -393,18 +392,18 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   color: #F5E4AE;
   background: none;
   -webkit-background-clip: border-box; background-clip: border-box;
-  opacity: 0; transform: scale(0.88);
-  animation: goldWordZoomIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+  opacity: 1; transform: scale(0.92);
+  animation: goldWordZoomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-@keyframes goldWordZoomIn { to { opacity: 1; transform: scale(1); } }
+@keyframes goldWordZoomIn { to { transform: scale(1); } }
 
 .gold-tagline {
   margin-top: 10px;
   font-family: var(--font-body); font-weight: 400;
   font-size: clamp(0.58rem, 2.2vw, 0.7rem); letter-spacing: clamp(0.08em, 0.8vw, 0.22em); text-transform: uppercase;
   color: rgba(255, 248, 224, 0.78); max-width: 90vw; text-align: center; line-height: 1.5;
-  opacity: 0; transform: scale(0.92);
-  animation: goldWordZoomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards;
+  opacity: 1; transform: scale(0.95);
+  animation: goldWordZoomIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Gentle zoom-forward push as the gold slide wipes out */
