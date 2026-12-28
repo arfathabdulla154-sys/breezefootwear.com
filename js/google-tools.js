@@ -1,7 +1,7 @@
 // BREEZE Google Marketing & SEO Hub (breezefootwear.com)
 // Paste your real IDs below — leaves zero external network overhead until configured.
 window.BREEZE_GOOGLE_CONFIG = {
-  ga4Id: '',              // Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX'
+  ga4Id: 'G-0NSNKDGJQ0',  // Google Analytics 4 Measurement ID
   gtmId: 'GTM-WDKN5BFT',  // Google Tag Manager Container ID
   adsId: '',              // Google Ads Conversion ID, e.g. 'AW-XXXXXXXXX'
 };
@@ -25,14 +25,19 @@ window.BREEZE_GOOGLE_CONFIG = {
     loadScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.gtmId));
   }
 
-  // Google Analytics 4 (GA4) & Google Ads (gtag.js)
+  // Google Analytics 4 (GA4) & Google Ads (gtag.js) — avoid double-loading if already embedded in <head>
   var primaryGtag = (cfg.ga4Id && /^G-[A-Z0-9]+$/i.test(cfg.ga4Id)) ? cfg.ga4Id
     : (cfg.adsId && /^AW-[0-9]+$/i.test(cfg.adsId)) ? cfg.adsId : '';
   if (primaryGtag) {
-    gtag('js', new Date());
-    loadScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryGtag));
-    if (cfg.ga4Id && /^G-[A-Z0-9]+$/i.test(cfg.ga4Id)) gtag('config', cfg.ga4Id);
-    if (cfg.adsId && /^AW-[0-9]+$/i.test(cfg.adsId)) gtag('config', cfg.adsId);
+    var hasGtagScript = !!document.querySelector('script[src*="gtag/js?id=' + primaryGtag + '"]');
+    if (!hasGtagScript) {
+      gtag('js', new Date());
+      loadScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryGtag));
+      if (cfg.ga4Id && /^G-[A-Z0-9]+$/i.test(cfg.ga4Id)) gtag('config', cfg.ga4Id);
+      if (cfg.adsId && /^AW-[0-9]+$/i.test(cfg.adsId)) gtag('config', cfg.adsId);
+    } else if (cfg.adsId && /^AW-[0-9]+$/i.test(cfg.adsId) && primaryGtag !== cfg.adsId) {
+      gtag('config', cfg.adsId);
+    }
   }
 
   // Safe local conversion tracking (ready for GA4 / GTM / Google Ads)
