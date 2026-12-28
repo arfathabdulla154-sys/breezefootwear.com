@@ -1,4 +1,4 @@
-// BREEZE Shared Navigation, Filters, WhatsApp + 6-Part Luxury Motion System
+﻿// BREEZE Shared Navigation, Filters, WhatsApp + Optimized GPU Motion System
 (function () {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
@@ -42,56 +42,83 @@
     });
   });
 
-  // --- 2. Smooth Top Progress Loader Bar (all pages) ---
+  // --- Lightweight Top Navigation Progress Bar ---
   const bar = document.createElement('div');
   bar.id = 'smooth-bar';
   document.body.appendChild(bar);
   requestAnimationFrame(() => {
-    bar.style.width = '72%';
+    bar.style.width = '78%';
     setTimeout(() => {
       bar.style.width = '100%';
       document.body.classList.add('page-ready');
-      setTimeout(() => { bar.style.opacity = '0'; }, 280);
-    }, 180);
+      setTimeout(() => { bar.style.opacity = '0'; }, 240);
+    }, 120);
   });
 
   if (reduced) return;
 
-  // --- 3. Interactive 3D Mouse Tilt Motion ---
+  // --- rAF-Throttled 3D Mouse Tilt (cached rect prevents layout thrashing!) ---
   if (finePointer) {
     document.querySelectorAll('.luxe-card, .fan-card, .hero-overlay-card, .bq-card').forEach((card) => {
       card.classList.add('tilt-3d');
+      let rect = null;
+      let rafId = 0;
+      let lastE = null;
+      const max = card.classList.contains('bq-card') ? 6 : 8;
+
+      card.addEventListener('pointerenter', () => {
+        rect = card.getBoundingClientRect();
+      }, { passive: true });
+
       card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        const max = card.classList.contains('bq-card') ? 6 : 8;
-        card.style.transform = `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg) translateY(-4px)`;
-      });
+        lastE = e;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (!rect || !lastE) return;
+          const px = (lastE.clientX - rect.left) / rect.width - 0.5;
+          const py = (lastE.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg) translateY(-4px)`;
+        });
+      }, { passive: true });
+
       card.addEventListener('pointerleave', () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        rect = null;
         card.style.transform = '';
-      });
+      }, { passive: true });
     });
 
-    // --- 5. Micro Interaction: subtle magnetic pull on primary buttons ---
+    // --- rAF-Throttled Magnetic Button Pull (cached rect) ---
     document.querySelectorAll('.btn-gold, .btn-outline, .bq-btn').forEach((btn) => {
+      let rect = null;
+      let rafId = 0;
+      let lastE = null;
+      btn.addEventListener('pointerenter', () => { rect = btn.getBoundingClientRect(); }, { passive: true });
       btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width / 2) * 0.14;
-        const dy = (e.clientY - r.top - r.height / 2) * 0.14;
-        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      });
+        lastE = e;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (!rect || !lastE) return;
+          const dx = (lastE.clientX - rect.left - rect.width / 2) * 0.14;
+          const dy = (lastE.clientY - rect.top - rect.height / 2) * 0.14;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+      }, { passive: true });
       btn.addEventListener('pointerleave', () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        rect = null;
         btn.style.transform = '';
-      });
+      }, { passive: true });
     });
   }
 
-  // --- 4. Entrance Reveal on Scroll (staggered IntersectionObserver) ---
+  // --- Entrance Reveal on Scroll (staggered IntersectionObserver) ---
   const revealTargets = document.querySelectorAll('.luxe-card, .promo-banner, .section-head, .fan-card');
   revealTargets.forEach((el, idx) => {
     el.classList.add('reveal-init');
-    el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+    el.style.transitionDelay = `${(idx % 4) * 60}ms`;
   });
   const io = new IntersectionObserver(
     (entries) => {
@@ -106,26 +133,26 @@
   );
   revealTargets.forEach((el) => io.observe(el));
 
-  // --- 6. Smooth GPU Scroll Parallax Effect ---
-  const parallaxEls = document.querySelectorAll('.fan-row, .hero-overlay-card');
-  let ticking = false;
-  function applyParallax() {
-    const sy = window.scrollY || 0;
-    parallaxEls.forEach((el) => {
-      if (el.classList.contains('hero-overlay-card')) {
-        el.style.transform = `translateY(${Math.min(54, sy * 0.12).toFixed(1)}px)`;
-      } else if (el.classList.contains('fan-row')) {
-        const rect = el.getBoundingClientRect();
-        const shift = ((rect.top - innerHeight * 0.5) * 0.045);
-        el.style.transform = `translateY(${Math.max(-36, Math.min(36, shift)).toFixed(1)}px)`;
-      }
-    });
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(applyParallax);
+  // --- Scroll Parallax ONLY on non-tilting fan-row (reads batched before writes — zero forced reflow!) ---
+  const fanRows = [...document.querySelectorAll('.fan-row')];
+  if (fanRows.length) {
+    let ticking = false;
+    function applyParallax() {
+      const vh = innerHeight * 0.5;
+      const shifts = fanRows.map((el) => {
+        const shift = (el.getBoundingClientRect().top - vh) * 0.04;
+        return Math.max(-32, Math.min(32, shift)).toFixed(1);
+      });
+      fanRows.forEach((el, i) => {
+        el.style.transform = `translate3d(0, ${shifts[i]}px, 0)`;
+      });
+      ticking = false;
     }
-  }, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(applyParallax);
+      }
+    }, { passive: true });
+  }
 })();
