@@ -19,7 +19,7 @@ if (skipBtn) skipBtn.addEventListener('click', () => { setProgress(100); loader 
 // ---------- WebGL Renderer (High-DPI / 4K-Ready) ----------
 const renderer = new THREE.WebGLRenderer({
   canvas, antialias: !lowEnd, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lowEnd ? 1.25 : 1.5));
+renderer.setPixelRatio(lowEnd ? 1 : Math.min(devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = !lowEnd;
 renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.needsUpdate = true;
@@ -607,13 +607,14 @@ let ready = 0;
 function onAsset() {
   ready++;
   setProgress(60 + ready * 20);
+  needsStaticRender = true;
 }
-texLoader.load('assets/logo-craft-house.jpg', (tex) => {
+texLoader.load('assets/opt/logo-craft-house.jpg', (tex) => {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
   tex.repeat.set(0.88, 0.88); tex.offset.set(0.06, 0.06);
   craftLogoMat.map = tex; craftLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
-texLoader.load('assets/logo-footwear-fancy.jpg', (tex) => {
+texLoader.load('assets/opt/logo-footwear-fancy.jpg', (tex) => {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
   if (tex.image && tex.image.width && tex.image.height) {
     const aspect = tex.image.width / tex.image.height;
@@ -625,7 +626,7 @@ texLoader.load('assets/logo-footwear-fancy.jpg', (tex) => {
   shoeLogoMat.map = tex; shoeLogoMat.needsUpdate = true; onAsset();
 }, undefined, onAsset);
 // Fast, smooth champagne-gold intro completion (zero lag, instant Skip!)
-setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); }, 2900);
+setTimeout(() => { setProgress(100); loader && loader.classList.add('done'); needsStaticRender = true; }, 2900);
 
 // ---------- Camera Choreography ----------
 const scrollShots = [
@@ -676,6 +677,8 @@ const dockBtns = document.querySelectorAll('[data-home-view]');
 const setDock = (z) => dockBtns.forEach((b) => b.classList.toggle('active', b.dataset.homeView === z));
 
 function switchHomeView(zone, instant = false) {
+  needsStaticRender = true;
+  mobileAnimUntil = performance.now() + 1800;
   if (zone === 'overview') {
     mode = 'scroll'; activeZone = 'exterior';
     doors.craft.target = 0.25; doors.footwear.target = 0.25;
@@ -707,12 +710,14 @@ function switchHomeView(zone, instant = false) {
 
 dockBtns.forEach((b) => b.addEventListener('click', () => switchHomeView(b.dataset.homeView, false)));
 
-canvas.addEventListener('pointerdown', (e) => { if (mode !== 'free') return; freeCam.dragging = true; freeCam.lx = e.clientX; freeCam.ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerdown', (e) => { if (mode !== 'free') return; freeCam.dragging = true; freeCam.lx = e.clientX; freeCam.ly = e.clientY; canvas.setPointerCapture(e.pointerId); needsStaticRender = true; mobileAnimUntil = performance.now() + 1600; });
 canvas.addEventListener('pointermove', (e) => {
   if (mode === 'free' && freeCam.dragging) {
     freeCam.targetYaw += (e.clientX - freeCam.lx) * 0.0045;
     freeCam.targetPitch = THREE.MathUtils.clamp(freeCam.targetPitch + (e.clientY - freeCam.ly) * 0.0032, -0.42, 0.42);
     freeCam.lx = e.clientX; freeCam.ly = e.clientY;
+    needsStaticRender = true;
+    mobileAnimUntil = performance.now() + 1600;
   }
 });
 canvas.addEventListener('pointerup', () => { freeCam.dragging = false; });
@@ -727,6 +732,9 @@ const heroSection = stage3d || document.querySelector('.hero-3d');
 let isHeroVisible = true;
 let isTabVisible = !document.hidden;
 let needsStaticRender = true;
+let didFirstRender = false;
+let mobileAnimUntil = 0;
+let lastMobileDraw = 0;
 let activeCamTween = null;
 
 function resize() {
@@ -749,6 +757,12 @@ let resizeRaf = 0;
 addEventListener('resize', () => {
   if (resizeRaf) return;
   resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; resize(); });
+}, { passive: true });
+addEventListener('scroll', () => {
+  if (lowEnd && isHeroVisible) {
+    needsStaticRender = true;
+    mobileAnimUntil = performance.now() + 600;
+  }
 }, { passive: true });
 resize();
 
@@ -777,12 +791,22 @@ const tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3(), tmpD = new THREE.V
 let lastMs = performance.now();
 renderer.setAnimationLoop((ms) => {
   if (!isHeroVisible || !isTabVisible) return;
+  const loaderActive = loader && !loader.classList.contains('done');
+  // Avoid starving mobile CPU while the opaque black launch screen is visible
+  if (loaderActive && didFirstRender) return;
   if (prefersReduced && !needsStaticRender) return;
+  // On mobile/low-end, render crisp frames on load + interactions (drastically cuts TBT & battery drain)
+  if (lowEnd && didFirstRender && !needsStaticRender && ms > mobileAnimUntil) return;
+  if (lowEnd && didFirstRender && (ms - lastMobileDraw) < 42) return;
+  didFirstRender = true;
   needsStaticRender = false;
+  lastMobileDraw = ms;
   const dt = Math.min(0.05, (ms - lastMs) / 1000); lastMs = ms;
   const t = prefersReduced ? 0 : ms * 0.001;
   fan.rotation.y = t * 4.5; orangeBlades.rotation.z = t * 5.2; glassesSpinner.rotation.y = t * 0.42;
-  stringBulbs.forEach((b) => { b.mat.emissiveIntensity = 1.15 + Math.sin(t * 2.3 + b.phase) * 0.4; });
+  if (!lowEnd) {
+    stringBulbs.forEach((b) => { b.mat.emissiveIntensity = 1.15 + Math.sin(t * 2.3 + b.phase) * 0.4; });
+  }
 
   if (mode === 'tour') {
     const path = CINEMATIC_PATHS[activeZone];
