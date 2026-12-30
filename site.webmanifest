@@ -1,0 +1,21 @@
+{
+  "name": "BREEZE — Craft House & Footwear Fancy",
+  "short_name": "BREEZE",
+  "description": "Official website for BREEZE Craft House and BREEZE Footwear Fancy in Melparamba, Kalanad, Kasaragod, Kerala.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EB",
+  "theme_color": "#C5AF8D",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
